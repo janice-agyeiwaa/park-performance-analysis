@@ -32,9 +32,9 @@ from project_config import (
 )
 
 
-STYLE_VERSION = "keun_divergence_2x2_titleless_v3"
+STYLE_VERSION = "divergence_2x2_titleless_v4"
 EQUITY_STYLE_VERSION = "equity_profiles_proposal_profile_v5"
-RELATIONSHIP_STYLE_VERSION = "keun_figure2_rating_adaptation_v2"
+RELATIONSHIP_STYLE_VERSION = "proposal_figure2_rating_v3"
 STACKED_STYLE_VERSION = "equity_strata_stacked_2x3_v1"
 EQUITY_X_LIMIT = 0.8
 CLASS_ORDER = [
@@ -226,7 +226,7 @@ def _equity_caption(
         f"{classified_da_count:,} classified dissemination areas), using "
         f"{score_label} as experience. Variables are ordered by the difference "
         f"between higher- and lower-experience neighbourhoods. Asterisks indicate "
-        f"Keun-style chi-square association test of equity strata and divergence "
+        f"chi-square association test of equity strata and divergence "
         f"quadrant (* p<.05, ** p<.01, *** p<.001); Monte Carlo permutation "
         f"p-values are used when expected-count assumptions are not met. Each indicator "
         f"is standardized across classified "
@@ -300,8 +300,8 @@ def render_map(
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(13, 10))
-    # Keun's original draw order is retained: high-high, low-high, high-low,
-    # low-low, then missing data. The explicit z-order keeps parks visible.
+    # Draw high-high, low-high, high-low, low-low, then missing data. The
+    # explicit z-order keeps park outlines visible.
     draw_order = [
         "HH",
         "LH",
@@ -423,8 +423,8 @@ def render_map(
 
     ax.set_axis_off()
     # The quadrant inset is an independently positioned axes, so tight_layout
-    # is inappropriate and emits a warning. These margins retain Keun's roomy
-    # inset composition without clipping either axes. Publication titles and
+    # is inappropriate and emits a warning. These margins retain the inset
+    # composition without clipping either axes. Publication titles and
     # thresholds are kept in the generated caption rather than on the map.
     fig.subplots_adjust(left=0.02, right=0.98, bottom=0.02, top=0.98)
     fig.savefig(destination, dpi=dpi, bbox_inches="tight", facecolor="white")
@@ -504,7 +504,7 @@ def _equity_source(
     ).all():
         raise ValueError("Stage 08 equity standardization scope is unexpected")
     if not profile["profile_test"].eq(
-        "Chi-square association of Keun equity strata and divergence quadrant"
+        "Chi-square association of equity strata and divergence quadrant"
     ).all():
         raise ValueError("Stage 08 equity profile uses an outdated star test")
     profile["class_da_count"] = pd.to_numeric(

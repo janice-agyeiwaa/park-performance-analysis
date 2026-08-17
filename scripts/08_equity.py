@@ -470,7 +470,7 @@ def build_equity_frames(
                         "standardization_mean": mean,
                         "standardization_sd": standard_deviation,
                         "standardization_scope": "classified DAs in analysis area",
-                        "profile_test": "Chi-square association of Keun equity strata and divergence quadrant",
+                        "profile_test": "Chi-square association of equity strata and divergence quadrant",
                         "profile_test_statistic": test["statistic"],
                         "profile_test_p_value": test["p_value"],
                         "profile_test_cramers_v": test["cramers_v"],

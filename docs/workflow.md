@@ -1,12 +1,13 @@
 # Workflow
 
-This document explains how to prepare inputs, run the analysis, review quality
-assurance outputs, and regenerate final results.
+This guide explains how to configure and run the park performance analysis.
+The study covers Burnaby, Coquitlam, New Westminster, Richmond, Surrey, and
+Vancouver. The `metro` analysis combines these six municipalities; it does not
+represent the entire Metro Vancouver region.
 
-## 1. Environment setup
+## 1. Set up Python
 
-Python 3.11 or newer is recommended. Create and activate a virtual environment,
-then install the provisional dependencies:
+Python 3.11 or newer is recommended. From the repository root:
 
 ```powershell
 python -m venv .venv
@@ -14,449 +15,201 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-The foundation has been tested locally with Python 3.14.4. VS Code may discover
-an installed interpreter even when its folder is not included in the terminal's
-`PATH`; select the interpreter before opening a new integrated terminal.
+If Python is installed but `python` is not recognized, use the full path to the
+interpreter in the commands below.
 
-Exact dependency versions will be locked after the migrated scripts pass the
-first clean installation test.
+## 2. Configure the data folder
 
-For local development, copy `config/local.example.yaml` to
-`config/local.yaml` and set `local.data_root` to the existing data directory.
-The local file is ignored by Git.
+Source data and generated outputs are not stored in Git. Copy
+`config/local.example.yaml` to `config/local.yaml` and set `local.data_root` to
+the folder containing the project data:
 
-## 2. Required inputs
+```yaml
+local:
+  data_root: "C:/path/to/project/data"
+```
 
-Expected paths and field names are defined in `config/settings.yaml`.
+`config/local.yaml` is ignored by Git. The data root can also be supplied for a
+terminal session through `PARK_PERFORMANCE_DATA_ROOT`.
 
-- 2021 Census DA and DB boundaries
-- 2021 Census geographic attribute and population file
-- 2021 Census Profile variables used in the equity analysis
-- Can-ALE data
-- Cleaned Metro Vancouver park polygons
-- Validated park entrances
-- Google rating and review-count data
+Shared settings, field names, thresholds, and output styles are defined in
+`config/settings.yaml`. The files under `config/cities/` identify each
+municipality, and `config/metro.yaml` defines the combined six-city analysis.
 
-Optional:
+## 3. Required inputs
 
-- Vancouver park-level sentiment scores
+The default paths below are relative to the configured data root.
 
-## 3. Run sequence
+| Input | Default location | Purpose |
+|---|---|---|
+| 2021 Census geographic attribute file | `raw/census/2021_92-151_X.csv` | DB population and geographic identifiers |
+| 2021 DA boundaries | `raw/census/lda_000b21a_e/lda_000b21a_e.shp` | Neighbourhood boundaries |
+| 2021 DB boundaries | `raw/census/ldb_000b21a_e/ldb_000b21a_e.shp` | Within-DA population locations |
+| 2021 Census Profile | `raw/census/98-401-X2021006_BC_CB_eng_CSV/98-401-X2021006_English_CSV_data_BritishColumbia.csv` | Household and demographic indicators |
+| 2021 Can-ALE | `raw/census/CanALE_2021.csv` | Active living environment indicator |
+| Municipal park polygons | `raw/parks/all parks in Metro Vancouver (2022)/merged.shp` | Park inventory |
+| Validated Google ratings | `processed/google/metro_google_ratings_validated.csv` | Park ratings and review counts |
 
-1. `01_network.py` — prepare the shared pedestrian network.
-2. `02_parks.py` — clean parks and derive or validate entrances.
-3. `03_population.py` — prepare DB population points and DA boundaries.
-4. `04_reachability.py` — calculate DB-to-park network reachability.
-5. `05_supply.py` — aggregate reachability and accessible park area to DAs.
-6. `06_experience.py` — aggregate eligible ratings to DAs.
-7. `07_divergence.py` — classify supply-experience divergence.
-8. `08_equity.py` — join equity variables and produce equity summaries.
-9. `09_statistics.py` — correlations, tests, and regression.
-10. `10_figures.py` — publication-ready maps and figures.
-
-`run_pipeline.py` will execute the applicable stages for one city, all six
-cities, or the combined study area.
-
-Current foundation checks:
+Run an input check before beginning:
 
 ```powershell
-python scripts/run_pipeline.py --list-areas
-python scripts/run_pipeline.py --area vancouver --check-only
 python scripts/run_pipeline.py --area all --check-only
 python scripts/run_pipeline.py --area metro --check-only
 ```
 
-Use `--dry-run` to display the stage commands without executing them.
+The validation report identifies missing files, layers, and required fields.
 
-### Stage 01: shared pedestrian network
+## 4. Pipeline stages
 
-The network is shared by all six municipalities and the combined analysis. A
-normal Stage 01 run validates and reuses the existing artifacts:
+| Stage | Script | Output |
+|---|---|---|
+| 01 | `01_network.py` | Shared pedestrian network |
+| 02 | `02_parks.py` | Cleaned parks and park entrances |
+| 03 | `03_population.py` | DA and DB population data |
+| 04 | `04_reachability.py` | DB-to-park reachability within 400 m |
+| 05 | `05_supply.py` | DA park coverage and accessible area |
+| 06 | `06_experience.py` | DA ratings and digital salience |
+| 07 | `07_divergence.py` | Supply-experience classes |
+| 08 | `08_equity.py` | Equity indicators and class profiles |
+| 09 | `09_statistics.py` | Descriptive, association, spatial, and regression tables |
+| 10 | `10_figures.py` | Maps and publication figures |
 
-```powershell
-python scripts/run_pipeline.py --area metro --stages 01
-```
+Stages 01 and 02 create shared regional inputs. Stages 03–10 run separately for
+each municipality and for the combined six-city analysis.
 
-Rebuilding downloads OpenStreetMap data and atomically replaces the shared
-network only after the new files pass validation. It must be requested
-explicitly:
-
-```powershell
-python scripts/run_pipeline.py --area metro --stages 01 --force
-```
-
-### Stage 02: shared parks and entrances
-
-The prepared parks and entrances are also shared. A normal Stage 02 run checks
-the CSV and GeoPackage pairs, park-to-entrance coverage, eligibility decisions,
-small-park exceptions, and isolated-park removals without regenerating anything:
+Use a dry run to review the commands without executing them:
 
 ```powershell
-python scripts/run_pipeline.py --area metro --stages 02
+python scripts/run_pipeline.py --area all --dry-run
+python scripts/run_pipeline.py --area metro --dry-run
 ```
 
-Use `--force` to rebuild the inventory from the 2022 municipal source, apply all
-tracked eligibility decisions, regenerate entrances, validate the temporary
-artifacts, and replace the prior files only after every check passes:
+## 5. First complete run
+
+Build the shared network and park inventory:
 
 ```powershell
-python scripts/run_pipeline.py --area metro --stages 02 --force
+python scripts/run_pipeline.py --area all --stages 01 02 --force
 ```
 
-The current validated rebuild contains 1,650 connected parks and 11,244
-park-to-network entrances. It preserves every previously validated park and
-park-node pair while adding reviewed corrections. Sixteen sub-0.1 ha parks are
-retained under the proposal's documented Google-presence or recreational-
-infrastructure exception. Four otherwise eligible island or isolated records
-are excluded because no pedestrian-network edge exists within the 100 m
-fallback limit; they remain in the Stage 02 QA layer. Each forced rebuild also
-writes `outputs/metro/tables/metro_02_rebuild_comparison.csv`, which preserves
-the old-versus-new audit counts independently of the routine validation summary.
-
-### Stage 03: Census population and neighbourhoods
-
-Stage 03 selects the configured CSDs, prepares DA and DB boundaries, joins 2021
-DB population, and uses Statistics Canada's official DB representative-point
-coordinates (`DBRPLAMX` and `DBRPLAMY`). These points are designed to be near
-the geographic centre while remaining on land and inside the DB where possible.
-New files are generated under this repository's ignored
-`data/interim/census/<area>/` folder; the original project outputs are not
-modified.
-
-Build the six city datasets and the combined six-city dataset once:
+Prepare population, reachability, and supply for the cities and combined area:
 
 ```powershell
-python scripts/run_pipeline.py --area all --stages 03 --force
-python scripts/run_pipeline.py --area metro --stages 03 --force
+python scripts/run_pipeline.py --area all --stages 03 04 05 --force
+python scripts/run_pipeline.py --area metro --stages 03 04 05 --force
 ```
 
-Later runs validate and reuse those files:
+If the validated Google rating table already exists, continue with Stages
+06–10:
 
 ```powershell
-python scripts/run_pipeline.py --area all --stages 03
-python scripts/run_pipeline.py --area metro --stages 03
+python scripts/run_pipeline.py --area all --stages 06 07 08 09 10 --force
+python scripts/run_pipeline.py --area metro --stages 06 07 08 09 10 --force
 ```
 
-### Stage 04: 400 m pedestrian-network reachability
+`--area all` runs the six municipalities. The combined result always requires
+the separate `--area metro` command.
 
-Stage 04 snaps each prepared DB point to the shared OSM pedestrian graph and
-retains one closest entrance for every unique park reachable within 400 m. It
-also produces DB- and DA-level access summaries. Point-to-network snap distance
-is retained for QA but is not added to the 400 m network threshold, matching the
-proposal's access definition.
+## 6. Preparing Google ratings
 
-Build once, then omit `--force` to validate and reuse:
+Google matching is prepared once for the shared park inventory. Existing
+candidates can be rescored without making API calls:
 
 ```powershell
-python scripts/run_pipeline.py --area all --stages 04 --force
-python scripts/run_pipeline.py --area metro --stages 04 --force
-python scripts/run_pipeline.py --area all --stages 04
-python scripts/run_pipeline.py --area metro --stages 04
+python scripts/prepare_google_ratings.py --area metro --candidate-source fresh
 ```
 
-The first rebuild creates an ignored undirected-graph cache in the new repo.
-The cache is automatically invalidated when the configured source graph
-changes.
-
-### Stage 05: accessible park supply
-
-Stage 05 maps documented municipal components to physical park entities,
-unions their geometries, collapses the Stage 04 DB-component relationships to
-DB-entity relationships, and creates one unique reachable-entity union per DA.
-The primary result applies the 20 ha cap once to each unioned park entity; 10 ha
-and uncapped results are retained for sensitivity analysis. A shared Google
-Place ID does not create a physical entity merge.
-
-Build once, then omit `--force` to validate and reuse:
+To retrieve fresh candidates, place the API key in the current terminal only:
 
 ```powershell
-python scripts/run_pipeline.py --area all --stages 05 --force
-python scripts/run_pipeline.py --area metro --stages 05 --force
-python scripts/run_pipeline.py --area all --stages 05
-python scripts/run_pipeline.py --area metro --stages 05
+$secureApiKey = Read-Host "Google Maps API key" -AsSecureString
+$env:GOOGLE_MAPS_API_KEY = [System.Net.NetworkCredential]::new("", $secureApiKey).Password
 ```
 
-Area-specific data are written under the ignored
-`data/interim/supply/<area>/` folder. Each folder contains the park-entity
-crosswalk, enriched DB-entity pairs, deduplicated DA-entity union, DB and DA
-supply tables, a mapped DA GeoPackage, and a DA-level comparison against the
-ungrouped municipal-record calculation. A compact validation summary is
-written to `outputs/<area>/tables/`.
-
-The six-city Metro DA-park-entity union must equal the union of the six city results.
-Its median threshold is nevertheless calculated across all DAs in the combined
-study area; each city run uses that city's own median.
-
-### Google rating preparation
-
-Google entity matching is a shared manual-data preparation step, not an
-automatic part of the analytical pipeline. First rescore the cached candidates
-without making API requests:
+First print the request plan without making billable calls:
 
 ```powershell
-python scripts/prepare_google_ratings.py --area metro
+python scripts/prepare_google_ratings.py --area metro --candidate-source fresh --api-scope all
 ```
 
-The script compares normalized names, Google place types, and distance from the
-Google marker to the actual park polygon. Ratings and review counts do not
-contribute to the match score. This prevents popular or highly rated places
-from being preferentially selected merely because the desired outcome exists.
-Tracked manual accept, reject, and forced-PlaceID decisions take precedence.
-
-API use is always explicit. Planning either command below makes no request:
+Then execute it with a positive safety limit. Replace `REQUEST_LIMIT` with the
+number of requests you intend to allow:
 
 ```powershell
-python scripts/prepare_google_ratings.py --area metro --api-scope new
-python scripts/prepare_google_ratings.py --area metro --api-scope unresolved
+python scripts/prepare_google_ratings.py --area metro --candidate-source fresh --api-scope all --execute-api --max-api-requests REQUEST_LIMIT
 ```
 
-For the independent final rebuild, retrieve all parks and select matches only
-from candidates produced by this workflow:
+Review ambiguous matches in the generated review table and record permanent
+decisions under `config/overrides/`. Rerun the preparation script after editing
+an override. Never store an API key in a configuration file or commit it to
+Git.
+
+## 7. Rerunning part of the analysis
+
+Select only the stages affected by a change. For example, after changing a
+rating match:
 
 ```powershell
-python scripts/prepare_google_ratings.py --area metro --candidate-source fresh --api-scope all --execute-api --max-api-requests 1650
+python scripts/run_pipeline.py --area all --stages 06 07 08 09 10 --force
+python scripts/run_pipeline.py --area metro --stages 06 07 08 09 10 --force
 ```
 
-Reviewed Place IDs that do not appear in their park's Text Search candidates are
-refreshed directly and reproducibly with Place Details:
-
-```powershell
-python scripts/prepare_google_ratings.py --area metro --candidate-source fresh --refresh-missing-overrides --execute-api --max-api-requests 10
-```
-
-The summary reports both completed and incomplete fresh API searches. The final
-rating dataset is ready only when `fresh_api_incomplete_parks` is zero. An
-interrupted run can be resumed with the same command without repeating completed
-parks. The legacy files remain available only for the generated before/after
-comparison.
-
-To execute a refresh, set `GOOGLE_MAPS_API_KEY` only in the local terminal, add
-`--execute-api`, and supply a positive `--max-api-requests` safety cap. Results
-are cached atomically after each park, so an interrupted run can resume without
-repeating completed calls. Never place an API key in a tracked configuration or
-command history.
-
-### Stage 06: park experience
-
-Stage 06 joins the validated shared Google table to Stage 04 reachability. It
-counts each Google Place ID once per DB and once per DA, even when multiple park
-records legitimately share it. Only populated DBs can add an entity to the DA
-union. The primary score is the unweighted mean of eligible ratings; review-
-weighted and DB-population-weighted values are retained as sensitivities.
-
-Build once, then omit `--force` to validate and reuse:
-
-```powershell
-python scripts/run_pipeline.py --area all --stages 06 --force
-python scripts/run_pipeline.py --area metro --stages 06 --force
-python scripts/run_pipeline.py --area all --stages 06
-python scripts/run_pipeline.py --area metro --stages 06
-```
-
-Area-specific files are written under the ignored
-`data/interim/experience/<area>/` folder. Each folder contains auditable DB- and
-DA-to-Place-ID tables, DB and DA experience tables, and a mapped DA GeoPackage.
-The DA table also records physical-park rating coverage, population coverage,
-digital salience, and optional sentiment placeholder fields. A compact
-validation summary is written to `outputs/<area>/tables/`.
-
-The six city DA results must reproduce the corresponding rows of the combined
-six-city result exactly. No rating threshold is applied in Stage 06; the city-
-specific or combined-study-area experience median is calculated later in Stage
-07.
-
-Vancouver sentiment remains disabled by default. To enable Keun's branch:
-
-1. Save the sentiment CSV as
-   `data/raw/sentiment/vancouver_park_sentiment.csv`.
-2. Confirm it contains `PlaceID` and `AvgSentiment`, with sentiment values from
-   -1 to 1. The file should already be restricted to parks meeting the chosen
-   sentiment-review eligibility rule. If it contains a Boolean eligibility
-   column instead, name that column in `eligibility_field`.
-3. Change `experience.sentiment.enabled` to `true` in
-   `config/cities/vancouver.yaml`.
-4. Rebuild Vancouver with:
-
-```powershell
-python scripts/run_pipeline.py --area vancouver --stages 06 07 08 10 --force
-```
-
-`PlaceID` is the bridge between Keun's sentiment results and the current park
-inventory; the two workflows do not need matching internal park IDs. A Place ID
-is counted once per DB and DA, including when multiple park polygons refer to
-the same Google entity. Sentiment is calculated as a separate analysis and is
-never fused with Google ratings.
-
-### Stage 07: supply-experience divergence
-
-Stage 07 combines the validated Stage 05 supply class with the Stage 06 rating
-score. High supply requires both at least 80% population coverage and capped
-park area at or above the applicable analysis-area median. High experience is
-a usable DA rating at or above the applicable analysis-area median. Equality is
-classified as high, matching Keun's final Vancouver rule.
-
-Build once, then omit `--force` to validate and reuse:
-
-```powershell
-python scripts/run_pipeline.py --area all --stages 07 --force
-python scripts/run_pipeline.py --area metro --stages 07 --force
-python scripts/run_pipeline.py --area all --stages 07
-python scripts/run_pipeline.py --area metro --stages 07
-```
-
-Each city run uses that city's supply and experience medians. The combined run
-uses one supply median and one experience median across all six cities. The
-underlying DA measures remain identical, but some quadrants can legitimately
-differ because the comparison group has changed. City maps therefore describe
-within-city relative performance; the combined map and regional models describe
-performance relative to the full six-city distribution.
-
-Primary classes are HH, HL, LH, and LL. A populated DA without a usable rating
-is `insufficient_experience`, never LL. A DA with no residents is retained as
-`insufficient_population`. The output also includes review-weighted,
-DB-population-weighted, 10 ha cap, uncapped-area, 50% coverage, and optional
-sentiment sensitivity classifications.
-
-Generated CSV and GeoPackage files are written under
-`data/interim/divergence/<area>/`. Threshold and class-distribution summaries
-are written to `outputs/<area>/tables/`. The data include `csd_id` and
-`municipality` so the combined result can support municipality-adjusted plots
-and models later.
-
-### Stage 08: equity data
-
-Stage 08 makes one cached extract from the 2021 Census Profile and Can-ALE for
-the exact 2,546 DAs in the combined Stage 03 geography. Five Census fields use
-Statistics Canada's published percentage column, median total household income
-uses characteristic 243, and Can-ALE remains a continuous index. Subsequent city
-runs reuse this compact extract rather than rescanning the 3.4 GB Profile file.
-
-Build all six city datasets and the combined dataset with:
-
-```powershell
-python scripts/run_pipeline.py --area all --stages 08 --force
-python scripts/run_pipeline.py --area metro --stages 08 --force
-```
-
-Later runs can omit `--force` to validate and reuse them. DA-level CSV and
-GeoPackage files are saved under `data/interim/equity/<area>/`. Coverage and
-class-profile tables are saved under `outputs/<area>/tables/`. The class-profile
-table standardizes each indicator across classified DAs in that analysis area;
-Can-ALE tertiles and median-income bands are defined using all DAs with the
-applicable value before restricting association tests to classified DAs. Tests
-and regression remain the responsibility of Stage 09. When Vancouver
-sentiment is enabled, Stage 08 retains the normal rating profile and also writes
-`vancouver_08_equity_profiles_sentiment.csv`, standardized over the DAs
-classified by the sentiment divergence result.
-
-### Stage 10: divergence and equity figures
-
-Stage 10 creates four titleless figures per enabled experience measure: the
-divergence map, standardized equity profile, two-panel supply-experience
-relationship figure, and a 2x3 equity-strata stacked-bar appendix figure. The map reproduces
-Keun's Python GeoPandas/Matplotlib design: a 13 by 10 inch canvas, white DA
-borders, green park outlines, the configured teal-brown palette, a 2x2 count
-matrix, missing-data note, and class legend. The equity profile uses the same
-class palette and a fixed -0.8 to +0.8 z-score axis for comparability. Its
-variable-label stars use Keun's chi-square equity-strata test, with Cramer's V
-stored alongside the profile results. Sparse tables use a reproducible
-4,999-permutation p-value instead of the asymptotic chi-square p-value. Both
-figures are titleless; the Stage 10 summary supplies ready-to-use captions.
-The relationship panels show DA-level population coverage and capped accessible
-area against experience, with an unadjusted visual fit and Spearman annotation.
-The stacked bars use exactly the same equity strata and significance tests as
-the standardized profile.
-
-Generate the six city maps and the combined-study-area map with:
+After changing figure code only:
 
 ```powershell
 python scripts/run_pipeline.py --area all --stages 10 --force
 python scripts/run_pipeline.py --area metro --stages 10 --force
 ```
 
-### Stage 09: statistical analysis
+Without `--force`, completed stages validate and reuse their existing outputs
+where supported. Use `--force` when an output must be rebuilt.
 
-Stage 09 produces a descriptive-statistics table, five Spearman relationships,
-Global Moran's I tests, seven Keun-style equity-strata chi-square tests with
-Cramer's V, VIF diagnostics, and both analysis-ready and formatted multinomial
-logistic regression tables (LL reference, following the proposal). The regression uses visible
-minority share, age 65+, LIM-AT, bachelor's-plus education, and Can-ALE, all
-standardized within the analysis area. It is not fit for an area with fewer than
-100 complete DAs or fewer than 20 complete DAs in any quadrant; that safeguard
-is recorded in the model-fit table rather than silently forcing an unstable
-model.
+## 8. Manual decisions
 
-```powershell
-python scripts/run_pipeline.py --area all --stages 09 --force
-python scripts/run_pipeline.py --area metro --stages 09 --force
-```
+Permanent corrections belong in `config/overrides/`, not in a generated CSV or
+GeoPackage.
 
-Later runs can omit `--force` to verify that both PNGs still match the current
-Stage 07 and Stage 08 sources, park inventory, palette, and configured DPI:
+| File | Decision recorded |
+|---|---|
+| `park_eligibility.csv` | Include or exclude an ambiguous park record |
+| `park_small_exceptions.csv` | Retain a justified park below 0.1 ha |
+| `park_entities.csv` | Group municipal records belonging to one physical park |
+| `park_entrances.csv` | Add, replace, or remove an entrance |
+| `google_matches.csv` | Accept or reject a Google candidate |
+| `google_place_ids.csv` | Select a specific Google Place ID |
+| `google_shared_entities.csv` | Approve a Place ID shared by park records |
 
-```powershell
-python scripts/run_pipeline.py --area all --stages 10
-python scripts/run_pipeline.py --area metro --stages 10
-```
+Each override should include enough information for another researcher to
+understand the decision.
 
-Maps are saved as high-resolution PNG files at
-`outputs/<area>/maps/<area>_da_divergence.png`; equity profiles are saved at
-`outputs/<area>/figures/<area>_equity_profiles.png`. The relationship and
-stacked-bar figures are saved in the same folder as
-`<area>_supply_experience_relationships.png` and
-`<area>_equity_strata_stacked.png`. The accompanying Stage 10
-table stores source fingerprints, pixel dimensions, thresholds, palette, class
-counts, and suggested manuscript captions. These figures are produced entirely
-in Python; ArcGIS is not required. With Vancouver sentiment enabled, the same
-script preserves those rating figures and additionally writes
-`vancouver_da_divergence_sentiment.png` and
-`vancouver_equity_profiles_sentiment.png`. The Stage 10 summary then contains
-one row for each experience variant.
+## 9. Outputs
 
-## 4. Manual quality assurance
-
-Manual park eligibility and Google matching decisions are reproducible research
-inputs tracked under `config/overrides/`.
-
-Make permanent corrections in the applicable override CSV, not directly in a
-generated GeoPackage:
-
-- `park_eligibility.csv` - reviewed include/exclude decisions;
-- `park_small_exceptions.csv` - proposal-aligned sub-0.1 ha exceptions;
-- `park_entrances.csv` - future entrance additions, replacements, or removals;
-- `park_entities.csv` - documented municipal components of one physical park;
-- `google_matches.csv` - accepted or rejected automated matches;
-- `google_place_ids.csv` - explicitly selected Google Place IDs; and
-- `google_shared_entities.csv` - reviewed Google entities legitimately shared
-  by multiple park-inventory polygons.
-
-Stage 02 validates all 260 tracked park eligibility decisions and all 16
-small-park exceptions. No decisions remain in the unresolved `review` state.
-There are no existing manual entrance rows to recreate; the 142 fallback
-entrances are generated by a documented rule rather than hand editing.
-
-Entrance QA and Google-match QA will remain explicit review steps rather than
-being silently folded into automated processing.
-
-## 5. Outputs
-
-The pipeline will create one folder per analysis area:
+Each analysis area has the same output structure:
 
 ```text
 outputs/<area>/
-├── data/
 ├── figures/
 ├── maps/
 ├── tables/
 └── logs/
 ```
 
-Generated outputs are ignored by Git. Final manuscript figures can later be
-copied to a separately tracked manuscript folder if needed.
+Inspectable stage data are written under `data/interim/<stage>/<area>/`.
+Canonical shared datasets, including cleaned parks and validated Google
+ratings, are written under `data/processed/`.
 
-## 6. Rerunning
+Stage 10 produces a divergence map, an equity profile, a two-panel
+supply-experience figure, and an equity-strata stacked-bar figure. Captions,
+source fingerprints, thresholds, and dimensions are recorded in the Stage 10
+summary table.
 
-Stages 02-10 use explicit `--force`
-rebuilds and otherwise validate and reuse their existing artifacts. A rebuild
-is written to temporary files and replaces the prior stage outputs only after
-validation succeeds.
+## 10. Optional Vancouver sentiment analysis
+
+Ratings are the primary experience measure for every analysis area. Vancouver
+can also be analysed using a sentiment table containing `PlaceID` and
+`AvgSentiment`. Save it at
+`raw/sentiment/vancouver_park_sentiment.csv`, then set
+`experience.sentiment.enabled: true` in `config/cities/vancouver.yaml`.
+
+The sentiment result is generated alongside the rating result. The two scores
+are not combined, and the rest of the cities remain rating-based.

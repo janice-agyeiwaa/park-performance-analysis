@@ -4,8 +4,8 @@ analysis_area:
   analysis_csd_codes:
     - "5915022"
 
-# Keun's sentiment can be enabled later without changing the rating workflow.
-# PlaceID bridges his Vancouver table to the current shared park inventory.
+# An optional Vancouver sentiment file can be enabled without changing ratings.
+# PlaceID links the sentiment table to the shared park inventory.
 experience:
   sentiment:
     enabled: false

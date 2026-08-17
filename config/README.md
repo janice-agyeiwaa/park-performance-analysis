@@ -21,9 +21,9 @@ confused with the six CSD codes included in the combined statistical analysis.
 
 Google ratings are the shared primary experience source. Vancouver's city file
 contains the optional sentiment input contract; enable it only after the
-current sentiment file is available. The configured `entity_id_field` should be
-Google `PlaceID`, which bridges Keun's table to the current park inventory even
-when their park IDs differ. Enabling sentiment adds parallel Stage 07, 08, and
+sentiment file is available. The configured `entity_id_field` should be Google
+`PlaceID`, which links the sentiment table to the current park inventory even
+when their internal park IDs differ. Enabling sentiment adds parallel Stage 07, 08, and
 10 results and never replaces or combines with the rating score.
 
 The shared plot palette contains the four divergence colours plus separate grey

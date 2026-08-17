@@ -231,6 +231,11 @@ def _global_moran(
             pd.to_numeric(spatial["park_access_pop_coverage"], errors="coerce"),
         ),
         (
+            "supply_ha_per_1000_cap20",
+            "Accessible park area (ha per 1,000)",
+            pd.to_numeric(spatial["supply_ha_per_1000_cap20"], errors="coerce"),
+        ),
+        (
             "experience_rating_mean",
             "Google star rating",
             pd.to_numeric(spatial["experience_rating_mean"], errors="coerce"),
@@ -316,7 +321,7 @@ def _chi_square(frame: pd.DataFrame, area: str, area_slug: str) -> pd.DataFrame:
             "analysis_area": area,
             "variable": field,
             "variable_label": label,
-            "test": "Chi-square association of Keun equity strata and divergence quadrant",
+            "test": "Chi-square association of equity strata and divergence quadrant",
             "n": test["n"],
             "stratum_count": test["stratum_count"],
             "quadrant_count": test["quadrant_count"],

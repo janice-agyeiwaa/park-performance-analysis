@@ -25,7 +25,7 @@ def equity_strata(values: pd.Series, field: str) -> pd.Series:
             bins=[0, area_median * 0.6, area_median * 1.4, np.inf],
         )
     if field == "ALE_index":
-        # Keun defines active living environment using within-area tertiles.
+        # Active living environment is grouped using within-area tertiles.
         return pd.qcut(numeric, q=3, duplicates="drop")
     bins = {
         "pct_visible_minority": [0, 20, 50, 100],
