@@ -1,0 +1,25 @@
+park_id,park_name,municipality,override_place_id,override_reason
+park_00464,Queens Park,New Westminster,ChIJHTtJAgrYhVQR1fxvihZ0PyA,Use the rated Queen's Park Google park result instead of the neighbourhood/political result.
+park_00191,Deboville Slough Trail Management Area,Coquitlam,ChIJcZ0jIEl_hlQR12YTztxolNQ,manual QA: official/credible park candidate selected from Google candidates; DeBoville Slough South Trailhead
+park_00243,Noons Creek Ravine and Natural Areas,Coquitlam,ChIJScFxmc1-hlQRuzvXuX5i7Uw,manual QA: official/credible park candidate selected from Google candidates; Noons Creek Park
+park_00273,Sheffield Roadside Garden,Coquitlam,ChIJR4G2pjp_hlQRCyOtiH3LLog,manual QA: official/credible park candidate selected from Google candidates; Sheffield Park
+park_00720,Tait Waterfront,Richmond,ChIJuaW-HfV1hlQR-Nr8h1_BJaw,manual QA: official/credible park candidate selected from Google candidates; Tait Riverfront Community Park
+park_00724,Terra Nova Rural Park,Richmond,ChIJZbpCCxsLhlQRrLu7A-1SfPY,manual QA: official/credible park candidate selected from Google candidates; Terra Nova Adventure Play Environment
+park_01409,South Surrey Athletic Park,Surrey,ChIJkxKanmDDhVQRZvCaKkCwvoc,manual QA: official/credible park candidate selected from Google candidates; South Surrey Athletic Park
+park_01075,68H - Neighbourhood Park,Surrey,ChIJA0C760XQhVQR-0ZI6zdtL1c,manual QA: selected close park candidate North Creek Duck Pond (68H Park)
+park_01867,Choklit Park,Vancouver,ChIJmYd6Q8RzhlQRnQcUS9mQFVo,Keun verified Google place for the proposal's sub-0.1 ha exception
+park_01868,Major Matthews Park,Vancouver,ChIJ2Zs7K-FzhlQRUrWRcS8n4jE,Keun verified Google place for the proposal's sub-0.1 ha exception
+park_01869,Willow Park,Vancouver,ChIJI6DcWsNzhlQRkRpRrXP9q0w,Keun verified Google place for the proposal's sub-0.1 ha exception
+park_01402,Senator Reid Park,Surrey,ChIJdXRhL-TbhVQRIO8BxSBYnEU,City of Surrey renamed Senator Reid Park to North Ridge Park on 2025-10-29
+park_00023,Burnaby Lk Sports Complex - West,Burnaby,ChIJu2VDQPJ-C0ERTZxpdereLzQ,Exact on-polygon outdoor sports-complex entity retained after context-type review
+park_00113,Riverway Sports Complex,Burnaby,ChIJcctiuBJ2hlQREh533IdsJq4,Exact on-polygon outdoor sports-complex entity retained after context-type review
+park_00542,Shaughnessy St Bike Skills Park,Port Coquitlam,ChIJSQkBG0Z_hlQRUqS--0Eo2k4,On-polygon outdoor bike-skills park retained after context-type review
+park_00588,PoMo Rotary SK8 Park,Port Moody,ChIJzfRBwuF4hlQROWcW976_7cE,Exact on-polygon outdoor skateboard park retained after context-type review
+park_00663,London Farm,Richmond,ChIJ9z44SbThhVQRLPiBYNLGAdU,Exact on-polygon outdoor heritage-park entity retained after context-type review
+park_00701,Richmond High,Richmond,ChIJW8nBtLcKhlQRMl_NDELDd18,On-polygon outdoor artificial-turf entity retained after context-type review
+park_01236,Cloverdale Ball Park,Surrey,ChIJJTSmvnXQhVQR-JOMrmaDzls,Exact on-polygon outdoor ball-park entity retained after context-type review
+park_01357,North Surrey Community Park,Surrey,ChIJ8zN_F2TXhVQRpzRdqvOIq2M,Exact on-polygon outdoor community-park entity retained after context-type review
+park_01416,Sullivan Heights Park,Surrey,ChIJm5UB9U3ahVQRIH-7c9T3vKU,Exact on-polygon outdoor park entity retained after context-type review
+park_01544,Langley Skateboard Park,Township of Langley,ChIJG-8JHsPRhVQRYGyk6sIYYgM,Exact on-polygon outdoor skateboard park retained after context-type review
+park_01678,Empire Fields - Hastings Park,Vancouver,ChIJ5dMn9ttwhlQRM_LDU4RVMzI,On-polygon outdoor athletic-field entity retained after context-type review
+park_01800,Spanish Banks Extension,Vancouver,ChIJXRC8b41yhlQRLSiIqsnw5m0,Reviewed shared Spanish Banks Beach entity omitted from this polygon's Text Search candidates

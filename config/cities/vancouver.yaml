@@ -1,0 +1,15 @@
+analysis_area:
+  name: "Vancouver"
+  slug: "vancouver"
+  analysis_csd_codes:
+    - "5915022"
+
+# Keun's sentiment can be enabled later without changing the rating workflow.
+# PlaceID bridges his Vancouver table to the current shared park inventory.
+experience:
+  sentiment:
+    enabled: false
+    path: "raw/sentiment/vancouver_park_sentiment.csv"
+    entity_id_field: "PlaceID"
+    score_field: "AvgSentiment"
+    eligibility_field: null

@@ -1,0 +1,87 @@
+# Park Performance Analysis
+
+Reproducible analysis of neighbourhood park supply, Google-rating experience,
+and supply-experience divergence across six Metro Vancouver municipalities.
+
+## Study area
+
+- Burnaby
+- Coquitlam
+- New Westminster
+- Richmond
+- Surrey
+- Vancouver
+- Combined six-city Metro Vancouver study area
+
+The combined analysis represents these six municipalities, not the entire Metro
+Vancouver region. A wider pedestrian network and park context may be used to
+reduce boundary effects.
+
+## Project status
+
+The repository structure, configuration loader, input validation, and pipeline
+command are established. Stages 01-08 now reproducibly build and validate the
+shared network, reviewed parks and entrances, population, 400 m reachability,
+accessible park supply, and Google-rating park experience for every city and
+the combined study area, including supply-experience classification and seven
+equity indicators. Stage 09 creates descriptive, association, spatial
+autocorrelation, diagnostic, and regression tables. Stage 10 creates the
+divergence map, standardized equity profile, supply-experience relationships,
+and equity-strata appendix figure for every analysis area.
+
+## Analysis overview
+
+1. Prepare the shared pedestrian network.
+2. Clean park polygons and derive entrances.
+3. Prepare Census dissemination blocks (DBs) and dissemination areas (DAs).
+4. Calculate 400 m network-based park reachability.
+5. Reconcile confirmed physical park components and calculate accessible park
+   area per 1,000 residents with one area cap per park entity.
+6. Aggregate eligible Google star ratings to each DA.
+7. Classify DAs as HH, HL, LH, LL, or insufficient experience data.
+8. Join median household income, five Census equity rates, and Can-ALE to each DA.
+9. Run the statistical analyses.
+10. Produce city and combined-study-area maps and manuscript figures.
+
+Google star ratings are the primary experience measure. Vancouver sentiment is
+an optional parallel extension that is skipped when no sentiment file is
+configured. It uses the same Stage 06-10 scripts; no Vancouver-only analysis or
+figure scripts are required.
+
+## Repository guide
+
+- [`docs/workflow.md`](docs/workflow.md): how to set up and run the project.
+- [`docs/methodology.md`](docs/methodology.md): what the indicators calculate and why.
+- [`config/settings.yaml`](config/settings.yaml): shared paths, thresholds, and plot style.
+- `config/cities/`: one small configuration file per municipality.
+- [`config/metro.yaml`](config/metro.yaml): combined six-city analysis scope.
+- [`data/README.md`](data/README.md): expected input data and Git rules.
+
+## Environment
+
+Python 3.11 or newer is recommended. The foundation has been tested locally with
+Python 3.14.4. Provisional dependencies are listed in `requirements.txt`; exact
+versions will be locked after the first successful end-to-end validation.
+
+Large raw data, intermediate files, generated outputs, API credentials, and
+caches are intentionally excluded from Git.
+
+## Foundation commands
+
+After installing the dependencies:
+
+```powershell
+python scripts/run_pipeline.py --list-areas
+python scripts/run_pipeline.py --area vancouver --check-only
+python scripts/run_pipeline.py --area all --check-only
+python scripts/run_pipeline.py --area metro --check-only
+python scripts/run_pipeline.py --area metro --stages 01 02
+python scripts/run_pipeline.py --area metro --stages 02 --force
+python scripts/run_pipeline.py --area all --stages 03 04 05 06 07
+python scripts/run_pipeline.py --area metro --stages 03 04 05 06 07
+python scripts/prepare_google_ratings.py --area metro
+python scripts/run_pipeline.py --area all --stages 08 --force
+python scripts/run_pipeline.py --area metro --stages 08 --force
+python scripts/run_pipeline.py --area all --stages 09 10 --force
+python scripts/run_pipeline.py --area metro --stages 09 10 --force
+```
