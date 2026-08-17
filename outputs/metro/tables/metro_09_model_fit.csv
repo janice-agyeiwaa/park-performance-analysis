@@ -1,0 +1,2 @@
+analysis_area,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status,log_likelihood,null_log_likelihood,likelihood_ratio_p_value,mcfadden_r2,cox_snell_r2,nagelkerke_r2
+Six-city Metro Vancouver study area,Multinomial logit; reference = LL,1714,403,466,284,561,100,20,True,fitted,-2280.8166464745864,-2327.402808449073,2.5294513892589077e-13,0.020016372673164584,0.05290851200771152,0.05665662705904346

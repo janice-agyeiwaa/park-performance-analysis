@@ -1,0 +1,8 @@
+analysis_area,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+Coquitlam,park_access_pop_coverage,Population park-access coverage,193,1126,0,"Queen contiguity, row standardized",0.12265254676426438,-0.005208333333333333,0.004,999,**
+Coquitlam,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",193,1126,0,"Queen contiguity, row standardized",0.2889915769234241,-0.005208333333333333,0.001,999,**
+Coquitlam,experience_rating_mean,Google star rating,126,524,0,"Queen contiguity, row standardized",0.5300717756225061,-0.008,0.001,999,**
+Coquitlam,divergence_HH,HH divergence membership,126,524,0,"Queen contiguity, row standardized",0.2144564517726283,-0.008,0.002,999,**
+Coquitlam,divergence_LH,LH divergence membership,126,524,0,"Queen contiguity, row standardized",0.10654253154253152,-0.008,0.077,999,ns
+Coquitlam,divergence_HL,HL divergence membership,126,524,0,"Queen contiguity, row standardized",0.17000990426486412,-0.008,0.008,999,**
+Coquitlam,divergence_LL,LL divergence membership,126,524,0,"Queen contiguity, row standardized",0.3801916591160778,-0.008,0.001,999,**

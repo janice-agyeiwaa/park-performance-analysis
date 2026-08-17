@@ -1,0 +1,6 @@
+analysis_area,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+Six-city Metro Vancouver study area,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,1731,-0.02211749501107963,0.3577543722164677,ns
+Six-city Metro Vancouver study area,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,1731,0.41509624217646063,4.598175285183308e-73,***
+Six-city Metro Vancouver study area,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",2545,0.4401766943799311,4.240005124843638e-121,***
+Six-city Metro Vancouver study area,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",2545,0.5923844243234904,5.80887470624171e-241,***
+Six-city Metro Vancouver study area,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",1731,0.28600116053807173,6.0882123740589755e-34,***

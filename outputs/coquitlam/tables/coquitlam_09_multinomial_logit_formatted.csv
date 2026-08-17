@@ -1,0 +1,16 @@
+analysis_area,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
+Coquitlam,HH,Visible minority (%),0.886533590419297,"[0.44, 1.77]",0.7323950987880162,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HH,Age 65+ (%),1.4524099993750714,"[0.81, 2.59]",0.2055817337344511,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HH,LIM-AT (%),1.3365202046689661,"[0.70, 2.56]",0.38307722650162,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HH,Education (bachelor's+),0.7529087526724357,"[0.40, 1.43]",0.38688475135189215,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HH,Active living environment,0.8711598555936404,"[0.45, 1.67]",0.6785845253096605,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,LH,Visible minority (%),1.1182333317973547,"[0.62, 2.03]",0.7132348903774486,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,LH,Age 65+ (%),0.9966495413671168,"[0.55, 1.80]",0.9910942137750121,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,LH,LIM-AT (%),1.2059530512866607,"[0.67, 2.17]",0.5317651977322274,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,LH,Education (bachelor's+),0.7842467003403284,"[0.46, 1.35]",0.3777442962457891,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,LH,Active living environment,0.7940289702240338,"[0.46, 1.37]",0.41023952088501514,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HL,Visible minority (%),1.1616014621057638,"[0.57, 2.38]",0.6822896527761151,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HL,Age 65+ (%),1.4043446166959515,"[0.73, 2.69]",0.30557094449965416,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HL,LIM-AT (%),0.30253785814161377,"[0.12, 0.76]",0.011268249899106861,*,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HL,Education (bachelor's+),0.8287508094935426,"[0.43, 1.60]",0.5771883200204548,ns,LL — Low supply / low experience,124,0.06358226824887636
+Coquitlam,HL,Active living environment,1.315764699922158,"[0.63, 2.75]",0.46646094156642304,ns,LL — Low supply / low experience,124,0.06358226824887636

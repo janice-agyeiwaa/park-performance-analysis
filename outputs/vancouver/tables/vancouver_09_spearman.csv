@@ -1,0 +1,6 @@
+analysis_area,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+Vancouver,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,843,-0.0466719235284674,0.17579340071300234,ns
+Vancouver,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,843,0.4089925693936001,2.4894929272019314e-35,***
+Vancouver,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",1016,0.540231141978189,4.773174035302234e-78,***
+Vancouver,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",1016,0.7411273471473908,1.159694603745468e-177,***
+Vancouver,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",843,0.3425415731107027,1.282747945955133e-24,***

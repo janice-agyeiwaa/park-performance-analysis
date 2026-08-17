@@ -1,0 +1,8 @@
+analysis_area,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+New Westminster,park_access_pop_coverage,Population park-access coverage,91,512,0,"Queen contiguity, row standardized",0.2984810592981365,-0.011111111111111112,0.001,999,**
+New Westminster,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",91,512,0,"Queen contiguity, row standardized",0.3974444428578045,-0.011111111111111112,0.001,999,**
+New Westminster,experience_rating_mean,Google star rating,74,360,0,"Queen contiguity, row standardized",0.41218635801167014,-0.0136986301369863,0.001,999,**
+New Westminster,divergence_HH,HH divergence membership,74,360,0,"Queen contiguity, row standardized",0.4109100365292316,-0.0136986301369863,0.001,999,**
+New Westminster,divergence_LH,LH divergence membership,74,360,0,"Queen contiguity, row standardized",0.2288955195604812,-0.0136986301369863,0.005,999,**
+New Westminster,divergence_HL,HL divergence membership,74,360,0,"Queen contiguity, row standardized",0.10692460317460314,-0.0136986301369863,0.097,999,ns
+New Westminster,divergence_LL,LL divergence membership,74,360,0,"Queen contiguity, row standardized",0.32830158730158726,-0.0136986301369863,0.001,999,**

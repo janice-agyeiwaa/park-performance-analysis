@@ -1,0 +1,6 @@
+analysis_area,predictor,predictor_label,vif
+Surrey,pct_visible_minority,Visible minority (%),1.2503850233988998
+Surrey,pct_age_65plus,Age 65+ (%),1.2566306565351948
+Surrey,pct_LIM_AT,LIM-AT (%),1.1591477944180688
+Surrey,pct_bachelor_plus,Education (bachelor's+),1.076756433475904
+Surrey,ALE_index,Active living environment,1.1117770860231855

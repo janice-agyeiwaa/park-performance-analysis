@@ -1,0 +1,6 @@
+analysis_area,predictor,predictor_label,vif
+Burnaby,pct_visible_minority,Visible minority (%),1.2139615482959
+Burnaby,pct_age_65plus,Age 65+ (%),1.0687674529332853
+Burnaby,pct_LIM_AT,LIM-AT (%),1.678674227084306
+Burnaby,pct_bachelor_plus,Education (bachelor's+),1.197848537946583
+Burnaby,ALE_index,Active living environment,1.6246206815374005

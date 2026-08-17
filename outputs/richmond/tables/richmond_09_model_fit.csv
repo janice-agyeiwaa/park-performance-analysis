@@ -1,0 +1,2 @@
+analysis_area,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status
+Richmond,Multinomial logit; reference = LL,73,24,16,12,21,100,20,False,not_run_insufficient_sample_or_class_count

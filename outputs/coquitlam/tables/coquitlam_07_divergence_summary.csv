@@ -1,0 +1,7 @@
+analysis_area,status,divergence_class,divergence_label,da_count,da_share,population,population_share,mean_supply_ha_per_1000_cap20,mean_experience_rating
+coquitlam,reused,HH,High supply / high experience,24,0.12435233160621761,15918,0.10710176619007569,40.52562110974237,4.652083333333334
+coquitlam,reused,HL,High supply / low experience,23,0.11917098445595854,13068,0.0879259882253995,47.53710179888519,4.319565217391305
+coquitlam,reused,LH,Low supply / high experience,39,0.20207253886010362,36657,0.2466408746846089,28.637949376793042,4.648717948717949
+coquitlam,reused,LL,Low supply / low experience,40,0.20725388601036268,40227,0.2706610597140454,13.747344424121803,4.332916666666667
+coquitlam,reused,insufficient_experience,Insufficient experience data,67,0.3471502590673575,42755,0.2876703111858705,10.085217314104648,
+coquitlam,reused,insufficient_population,Insufficient population,0,0.0,0,0.0,,

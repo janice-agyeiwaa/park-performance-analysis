@@ -1,0 +1,12 @@
+analysis_area,variable,variable_label,unit,eligible_da_count,n,missing_n,mean,standard_deviation,minimum,p25,median,p75,maximum
+Six-city Metro Vancouver study area,park_access_pop_coverage,Population with park access,%,2545,2545,0,65.99975735326684,38.74553640357434,0.0,32.17158176943699,83.73205741626795,100.0,100.0
+Six-city Metro Vancouver study area,supply_ha_per_1000_cap20,Accessible park area,"ha per 1,000",2545,2545,0,12.406957242588616,19.583657491785694,0.0,1.5158854148259508,5.494842388439736,15.339885818334494,433.0022047441801
+Six-city Metro Vancouver study area,experience_rating_mean,Google star rating,stars,2545,1731,814,4.34763630986768,0.22045056393827447,3.0,4.233333333333333,4.4,4.5,4.8
+Six-city Metro Vancouver study area,digital_salience_reviews_per_1000,Digital salience,"reviews per 1,000",2545,2545,0,1654.6077898475837,6717.3875466884965,0.0,0.0,170.8185053380783,866.5689149560118,166700.0
+Six-city Metro Vancouver study area,medhhinc,Median household income,2020 dollars,2545,2520,25,95717.06349206349,24674.497285740716,23200.0,79500.0,96000.0,111000.0,222000.0
+Six-city Metro Vancouver study area,pct_bachelor_plus,Education (bachelor's+),%,2545,2542,3,35.99815106215578,13.245993673940498,0.0,26.0,34.1,44.9,79.1
+Six-city Metro Vancouver study area,ALE_index,Active living environment,index,2545,2545,0,2.5374300835198427,3.787000079770204,-2.633831673,0.331608534,1.468084703,3.249829735,23.6725649
+Six-city Metro Vancouver study area,pct_age_65plus,Age 65+,%,2545,2543,2,17.643255996854112,8.027751380475692,0.0,12.7,16.5,20.9,93.3
+Six-city Metro Vancouver study area,pct_LIM_AT,Low income (LIM-AT),%,2545,2514,31,11.544112967382658,6.1234318626347095,1.4,7.6,10.0,14.4,61.0
+Six-city Metro Vancouver study area,pct_immigrant,Immigrant share,%,2545,2542,3,44.977537372147914,13.038200577347304,0.0,35.2,45.8,54.5,95.7
+Six-city Metro Vancouver study area,pct_visible_minority,Visible minority,%,2545,2542,3,60.76046420141621,22.511061224881928,3.6,42.6,63.6,80.0,100.0

@@ -1,0 +1,8 @@
+analysis_area,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+Six-city Metro Vancouver study area,park_access_pop_coverage,Population park-access coverage,2545,16206,1,"Queen contiguity, row standardized",0.25846800589613944,-0.00039308176100628933,0.001,999,**
+Six-city Metro Vancouver study area,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",2545,16206,1,"Queen contiguity, row standardized",0.2722311164533365,-0.00039308176100628933,0.001,999,**
+Six-city Metro Vancouver study area,experience_rating_mean,Google star rating,1731,8718,6,"Queen contiguity, row standardized",0.5897941193520855,-0.0005780346820809249,0.001,999,**
+Six-city Metro Vancouver study area,divergence_HH,HH divergence membership,1731,8718,6,"Queen contiguity, row standardized",0.3406507352575579,-0.0005780346820809249,0.001,999,**
+Six-city Metro Vancouver study area,divergence_LH,LH divergence membership,1731,8718,6,"Queen contiguity, row standardized",0.28060639648761093,-0.0005780346820809249,0.001,999,**
+Six-city Metro Vancouver study area,divergence_HL,HL divergence membership,1731,8718,6,"Queen contiguity, row standardized",0.27564021742543066,-0.0005780346820809249,0.001,999,**
+Six-city Metro Vancouver study area,divergence_LL,LL divergence membership,1731,8718,6,"Queen contiguity, row standardized",0.40644711742678974,-0.0005780346820809249,0.001,999,**
