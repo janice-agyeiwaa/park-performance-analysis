@@ -203,13 +203,15 @@ supply-experience figure, and an equity-strata stacked-bar figure. Captions,
 source fingerprints, thresholds, and dimensions are recorded in the Stage 10
 summary table.
 
-## 10. Optional Vancouver sentiment analysis
+## 10. Vancouver sentiment analysis
 
 Ratings are the primary experience measure for every analysis area. Vancouver
-can also be analysed using a sentiment table containing `PlaceID` and
-`AvgSentiment`. Save it at
-`raw/sentiment/vancouver_park_sentiment.csv`, then set
-`experience.sentiment.enabled: true` in `config/cities/vancouver.yaml`.
+also uses a Place ID-level sentiment table containing `PlaceID`,
+`MeanSentiment`, and `has_valid_sentiment`. Save it at
+`raw/sentiment/vancouver_park_sentiment.csv`. The Vancouver configuration uses
+`has_valid_sentiment` to retain Place IDs supported by at least 10 text reviews.
 
 The sentiment result is generated alongside the rating result. The two scores
-are not combined, and the rest of the cities remain rating-based.
+are not combined, and the rest of the cities remain rating-based. If the local
+sentiment file is unavailable, set `experience.sentiment.enabled: false` in
+`config/cities/vancouver.yaml` before running Vancouver.

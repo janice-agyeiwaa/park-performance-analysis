@@ -7,8 +7,7 @@ combined six-city study area. The combined result is labelled `metro` in the
 pipeline but does not represent every municipality in Metro Vancouver.
 
 Google star ratings are the primary measure of park experience. Vancouver park
-sentiment can be added as a separate sensitivity analysis when the source file
-is available.
+sentiment is analysed separately as a sensitivity measure.
 
 ## Spatial units and study context
 
@@ -216,6 +215,11 @@ the primary regional model. A city model is fitted only when at least 100
 complete DAs are available and every divergence class contains at least 20
 complete DAs. Models that do not meet these conditions are reported as not run.
 
+For Vancouver, the descriptive statistics, correlations, Moran’s I tests,
+equity tests, and regression are repeated using mean sentiment and the
+sentiment-based divergence classes. Sentiment outputs use a `_sentiment`
+filename suffix and do not replace the rating results.
+
 ## Sensitivity analyses
 
 The primary definitions are accompanied by one-at-a-time alternatives:
@@ -228,8 +232,8 @@ The primary definitions are accompanied by one-at-a-time alternatives:
 
 Each alternative experience measure uses its own analysis-area median.
 
-An optional Vancouver sentiment score can also generate a parallel divergence
-and equity analysis. It is linked by Google Place ID and is never combined with
+The Vancouver sentiment score also generates parallel divergence, equity, and
+statistical results. It is linked by Google Place ID and is never combined with
 the rating score.
 
 ## Figures

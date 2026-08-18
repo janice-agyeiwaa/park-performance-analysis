@@ -108,10 +108,9 @@ experience:
     enabled: false
     path: null
     entity_id_field: "PlaceID"
-    score_field: "AvgSentiment"
-    # Optional Boolean field. Leave null when the input already contains only
-    # sentiment scores that satisfy the project's review-count requirement.
-    eligibility_field: null
+    score_field: "MeanSentiment"
+    # Boolean flag identifying Place IDs with at least 10 text reviews.
+    eligibility_field: "has_valid_sentiment"
 
 google_matching:
   # Automatic matches must be close to the park polygon, have a compatible

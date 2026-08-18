@@ -4,12 +4,12 @@ analysis_area:
   analysis_csd_codes:
     - "5915022"
 
-# An optional Vancouver sentiment file can be enabled without changing ratings.
-# PlaceID links the sentiment table to the shared park inventory.
+# Vancouver sentiment runs alongside ratings as a separate sensitivity measure.
+# PlaceID links the local sentiment table to the shared park inventory.
 experience:
   sentiment:
-    enabled: false
+    enabled: true
     path: "raw/sentiment/vancouver_park_sentiment.csv"
     entity_id_field: "PlaceID"
-    score_field: "AvgSentiment"
-    eligibility_field: null
+    score_field: "MeanSentiment"
+    eligibility_field: "has_valid_sentiment"

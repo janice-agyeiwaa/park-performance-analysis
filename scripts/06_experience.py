@@ -313,7 +313,7 @@ def _sentiment_summaries(
     conflicts = sentiment.groupby("PlaceID")["sentiment_score"].nunique(dropna=True)
     if conflicts.gt(1).any():
         raise ValueError(
-            "Sentiment rows sharing a PlaceID disagree on AvgSentiment: "
+            f"Sentiment rows sharing a PlaceID disagree on {score_field}: "
             f"{conflicts[conflicts.gt(1)].index.tolist()[:5]}"
         )
     sentiment = (

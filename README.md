@@ -44,9 +44,9 @@ and equity-strata appendix figure for every analysis area.
 10. Produce city and combined-study-area maps and manuscript figures.
 
 Google star ratings are the primary experience measure. Vancouver sentiment is
-an optional parallel extension that is skipped when no sentiment file is
-configured. It uses the same Stage 06-10 scripts; no Vancouver-only analysis or
-figure scripts are required.
+a parallel sensitivity measure linked by Google Place ID. It uses the same
+Stage 06–10 scripts and writes separate `_sentiment` outputs; no
+Vancouver-only analysis or figure scripts are required.
 
 ## Repository guide
 

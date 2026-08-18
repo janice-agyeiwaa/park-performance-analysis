@@ -27,8 +27,9 @@ Stage 07 writes its analysis-ready DA CSV and mapped GeoPackage under
 `data/interim/divergence/<area>/`. These contain primary and sensitivity
 classes; they are generated artifacts rather than manually edited inputs.
 
-Optional Vancouver sentiment belongs at
-`data/raw/sentiment/vancouver_park_sentiment.csv` by default. It must contain
-Google `PlaceID` and an `AvgSentiment` field on the -1 to 1 scale. One row per
-Place ID is preferred; repeated rows are accepted only when their sentiment
-scores agree. The file is not required while sentiment is disabled.
+Vancouver sentiment belongs at
+`data/raw/sentiment/vancouver_park_sentiment.csv`. It must contain Google
+`PlaceID`, `MeanSentiment` on the -1 to 1 scale, and the Boolean field
+`has_valid_sentiment`. One row per Place ID is preferred; repeated rows are
+accepted only when their sentiment scores agree. The file remains local and is
+not committed to Git.
