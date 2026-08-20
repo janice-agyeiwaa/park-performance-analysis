@@ -28,6 +28,10 @@ equity indicators. Stage 09 creates descriptive, association, spatial
 autocorrelation, diagnostic, and regression tables. Stage 10 creates the
 divergence map, standardized equity profile, supply-experience relationships,
 and equity-strata appendix figure for every analysis area.
+For Vancouver, Stage 11 completes the proposal-specific sentiment validation,
+six-panel pairwise relationships figure, review-weighted sensitivity analysis,
+perceived-amenity profiles, official inventory agreement, and amenity-adjusted
+regression.
 
 ## Analysis overview
 
@@ -42,11 +46,13 @@ and equity-strata appendix figure for every analysis area.
 8. Join median household income, five Census equity rates, and Can-ALE to each DA.
 9. Run the statistical analyses.
 10. Produce city and combined-study-area maps and manuscript figures.
+11. For Vancouver, validate sentiment and analyse perceived park amenities.
 
 Google star ratings are the primary experience measure. Vancouver sentiment is
 a parallel sensitivity measure linked by Google Place ID. It uses the same
-Stage 06–10 scripts and writes separate `_sentiment` outputs; no
-Vancouver-only analysis or figure scripts are required.
+Stage 06–10 scripts and writes separate `_sentiment` outputs. The single
+Vancouver-only Stage 11 contains the review-level validation and amenity work
+that cannot be run for the other cities without comparable text-review data.
 
 ## Repository guide
 
@@ -63,8 +69,9 @@ Python 3.11 or newer is recommended. The foundation has been tested locally with
 Python 3.14.4. Provisional dependencies are listed in `requirements.txt`; exact
 versions will be locked after the first successful end-to-end validation.
 
-Large raw data, intermediate files, generated outputs, API credentials, and
-caches are intentionally excluded from Git.
+Large raw data, intermediate files, API credentials, and caches are excluded
+from Git. Selected publication-ready outputs are retained so the reported
+results can be reviewed without rerunning the spatial pipeline.
 
 ## Foundation commands
 
@@ -84,4 +91,5 @@ python scripts/run_pipeline.py --area all --stages 08 --force
 python scripts/run_pipeline.py --area metro --stages 08 --force
 python scripts/run_pipeline.py --area all --stages 09 10 --force
 python scripts/run_pipeline.py --area metro --stages 09 10 --force
+python scripts/run_pipeline.py --area vancouver --stages 11 --force
 ```

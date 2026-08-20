@@ -259,5 +259,29 @@ do not describe exactly the same moment in time.
 The analysis is ecological: DA-level associations do not establish individual
 experiences or causal effects. The combined study area contains six
 municipalities rather than the full Metro Vancouver region. A comparable
-multi-city park-amenity dataset was not available, so amenities are not included
-in the present analysis.
+multi-city park-amenity dataset was not available, so perceived amenities are
+analysed for Vancouver only and are not included in the six-city comparison.
+
+## Vancouver sentiment validation and perceived usability
+
+For Vancouver, review-level sentiment is compared with star ratings at the
+review, Google Place ID, and DA levels using Pearson and Spearman correlations.
+Median-based high/low experience classifications are compared using percentage
+agreement and Cohen's kappa. A sensitivity analysis weights each reachable
+Google Place ID's sentiment by the natural log of its total Google reviews;
+the primary measure remains the unweighted mean so that popular destination
+parks do not dominate.
+
+Perceived usability is derived from eleven predefined amenity categories in
+review text. An amenity is considered present for a Google park entity when at
+least two independent reviews mention one of its keywords. Matches preceded by
+a negation within four words are ignored. Within each DA, amenity indicators
+are the union across reachable validated Google entities.
+
+Amenity prevalence is compared across the sentiment-based HH, LH, HL, and LL
+classes using chi-square tests. Keyword-derived indicators are compared with
+official Vancouver facilities and washroom records using Cohen's kappa for the
+seven categories with comparable records. The amenity-adjusted multinomial
+model retains the five neighbourhood predictors from the main model and adds
+eight discriminatory amenity indicators; playgrounds, washrooms, and seating
+or shelter are excluded from that model as baseline infrastructure.

@@ -73,9 +73,11 @@ The validation report identifies missing files, layers, and required fields.
 | 08 | `08_equity.py` | Equity indicators and class profiles |
 | 09 | `09_statistics.py` | Descriptive, association, spatial, and regression tables |
 | 10 | `10_figures.py` | Maps and publication figures |
+| 11 | `11_vancouver_extension.py` | Vancouver sentiment validation and perceived-usability analysis |
 
 Stages 01 and 02 create shared regional inputs. Stages 03–10 run separately for
-each municipality and for the combined six-city analysis.
+each municipality and for the combined six-city analysis. Stage 11 runs only
+for Vancouver when sentiment and review-text inputs are available.
 
 Use a dry run to review the commands without executing them:
 
@@ -215,3 +217,19 @@ The sentiment result is generated alongside the rating result. The two scores
 are not combined, and the rest of the cities remain rating-based. If the local
 sentiment file is unavailable, set `experience.sentiment.enabled: false` in
 `config/cities/vancouver.yaml` before running Vancouver.
+
+To reproduce the proposal's sentiment validation and perceived-usability
+analyses, also provide the review-level sentiment file and the official
+Vancouver facilities and washroom tables configured in
+`config/cities/vancouver.yaml`, then run:
+
+```powershell
+python scripts/run_pipeline.py --area vancouver --stages 11 --force
+```
+
+Stage 11 reports sentiment-versus-rating agreement at review, Google Place ID,
+and DA levels; the six-panel pairwise supply-and-experience figure;
+review-weighted sentiment sensitivity; review-derived amenity profiles and
+official-inventory agreement; and the amenity-adjusted
+multinomial model. Its figures and tables are written beside the other
+Vancouver outputs.

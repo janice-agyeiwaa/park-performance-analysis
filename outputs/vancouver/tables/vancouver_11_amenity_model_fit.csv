@@ -1,0 +1,2 @@
+model,n,LL_count,HH_count,LH_count,HL_count,status,constant_predictors_removed,log_likelihood,null_log_likelihood,likelihood_ratio_p_value,mcfadden_r2,baseline_sociodemographic_mcfadden_r2,mcfadden_r2_improvement
+Amenity-adjusted multinomial logit; reference = LL,828,274,195,226,133,fitted,,-953.1146020397493,-1121.6535329241801,4.033763733137668e-49,0.1502593500909727,0.0326513124330022,0.11760803765797048

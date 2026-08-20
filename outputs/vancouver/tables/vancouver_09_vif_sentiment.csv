@@ -1,0 +1,6 @@
+analysis_area,experience_variant,predictor,predictor_label,vif
+Vancouver,sentiment,pct_visible_minority,Visible minority (%),1.5722687880605115
+Vancouver,sentiment,pct_age_65plus,Age 65+ (%),1.1369841355500487
+Vancouver,sentiment,pct_LIM_AT,LIM-AT (%),1.1392253796627856
+Vancouver,sentiment,pct_bachelor_plus,Education (bachelor's+),1.5869076205226826
+Vancouver,sentiment,ALE_index,Active living environment,1.404896980462613

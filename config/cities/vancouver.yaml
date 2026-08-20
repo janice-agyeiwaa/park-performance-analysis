@@ -10,6 +10,11 @@ experience:
   sentiment:
     enabled: true
     path: "raw/sentiment/vancouver_park_sentiment.csv"
+    # Stage 11 uses review text for validation and perceived amenities.
+    review_text_path: "raw/google/08a-text-reviews-with-sentiment.csv"
+    park_metrics_path: "raw/google/08c-park-metrics.csv"
+    official_facilities_path: "raw/parks/Vancouver/parks-facilities.csv"
+    official_washrooms_path: "raw/parks/Vancouver/public-washrooms.csv"
     entity_id_field: "PlaceID"
     score_field: "MeanSentiment"
     eligibility_field: "has_valid_sentiment"

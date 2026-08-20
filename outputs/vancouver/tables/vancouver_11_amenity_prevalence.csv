@@ -1,0 +1,45 @@
+amenity,amenity_label,divergence_class,da_count,prevalence_percent
+playground,Playground,HH,196,96.42857142857143
+playground,Playground,LH,226,95.13274336283186
+playground,Playground,HL,138,98.55072463768117
+playground,Playground,LL,276,88.04347826086956
+sports_fields,Sports fields,HH,196,53.06122448979592
+sports_fields,Sports fields,LH,226,47.34513274336283
+sports_fields,Sports fields,HL,138,78.26086956521739
+sports_fields,Sports fields,LL,276,40.94202898550724
+courts,Courts,HH,196,53.06122448979592
+courts,Courts,LH,226,51.76991150442478
+courts,Courts,HL,138,55.072463768115945
+courts,Courts,LL,276,37.31884057971014
+trails,Trails,HH,196,42.857142857142854
+trails,Trails,LH,226,21.238938053097346
+trails,Trails,HL,138,15.217391304347828
+trails,Trails,LL,276,6.884057971014493
+dog_offleash,Dog off-leash,HH,196,43.36734693877551
+dog_offleash,Dog off-leash,LH,226,25.663716814159294
+dog_offleash,Dog off-leash,HL,138,28.26086956521739
+dog_offleash,Dog off-leash,LL,276,13.768115942028986
+water_play,Water play,HH,196,31.122448979591837
+water_play,Water play,LH,226,28.761061946902654
+water_play,Water play,HL,138,30.434782608695656
+water_play,Water play,LL,276,17.391304347826086
+beach_waterfront,Beach/waterfront,HH,196,51.53061224489795
+beach_waterfront,Beach/waterfront,LH,226,27.876106194690266
+beach_waterfront,Beach/waterfront,HL,138,13.043478260869565
+beach_waterfront,Beach/waterfront,LL,276,6.521739130434782
+picnic,Picnic area,HH,196,33.6734693877551
+picnic,Picnic area,LH,226,21.68141592920354
+picnic,Picnic area,HL,138,9.420289855072465
+picnic,Picnic area,LL,276,6.521739130434782
+washroom,Washroom,HH,196,91.83673469387756
+washroom,Washroom,LH,226,76.54867256637168
+washroom,Washroom,HL,138,89.85507246376811
+washroom,Washroom,LL,276,66.66666666666666
+community_garden,Community garden,HH,196,11.224489795918368
+community_garden,Community garden,LH,226,22.566371681415927
+community_garden,Community garden,HL,138,28.26086956521739
+community_garden,Community garden,LL,276,24.27536231884058
+seating_shelter,Seating & shelter,HH,196,94.38775510204081
+seating_shelter,Seating & shelter,LH,226,84.95575221238938
+seating_shelter,Seating & shelter,HL,138,82.6086956521739
+seating_shelter,Seating & shelter,LL,276,72.10144927536231

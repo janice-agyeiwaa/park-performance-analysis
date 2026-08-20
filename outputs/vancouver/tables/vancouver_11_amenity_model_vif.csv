@@ -1,0 +1,14 @@
+predictor,predictor_label,vif
+pct_visible_minority,Visible minority (%),1.8861848630732339
+pct_age_65plus,Age 65+ (%),1.2870247805755628
+pct_LIM_AT,LIM-AT (%),1.1745111265630237
+pct_bachelor_plus,Education (bachelor's+),1.7813713545951102
+ALE_index,Active living environment,1.8537126250085225
+sports_fields,Sports fields,1.2361810299545029
+courts,Courts,1.1905620243938722
+trails,Trails,2.5061195828334406
+dog_offleash,Dog off-leash,1.4201624865106148
+water_play,Water play,1.1733705646427117
+beach_waterfront,Beach/waterfront,2.508738977701808
+picnic,Picnic area,1.4574559036679755
+community_garden,Community garden,1.3595910963618043

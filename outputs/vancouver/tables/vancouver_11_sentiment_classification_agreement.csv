@@ -1,0 +1,2 @@
+n,sentiment_median,rating_median,agreement_n,agreement_percent,cohen_kappa,sentiment_high_rating_low_n,sentiment_low_rating_high_n
+836,0.7037,4.300000000000001,664,79.42583732057416,0.5884979051718218,87,85

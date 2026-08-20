@@ -31,6 +31,21 @@ data/processed/*
 outputs/*
 !outputs/.gitkeep
 
+# Keep the publication-ready Vancouver sentiment extension with the repository.
+!outputs/vancouver/
+outputs/vancouver/*
+!outputs/vancouver/figures/
+outputs/vancouver/figures/*
+!outputs/vancouver/figures/*_sentiment.png
+!outputs/vancouver/figures/vancouver_sentiment_rating_validation.png
+!outputs/vancouver/maps/
+outputs/vancouver/maps/*
+!outputs/vancouver/maps/*_sentiment.png
+!outputs/vancouver/tables/
+outputs/vancouver/tables/*
+!outputs/vancouver/tables/*_sentiment.csv
+!outputs/vancouver/tables/vancouver_11_*.csv
+
 # GIS temporary and sidecar files
 *.lock
 *.aux.xml

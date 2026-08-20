@@ -22,6 +22,7 @@ STAGES = [
     ("08", "08_equity.py", "area"),
     ("09", "09_statistics.py", "area"),
     ("10", "10_figures.py", "area"),
+    ("11", "11_vancouver_extension.py", "vancouver"),
 ]
 
 STAGE_INPUTS = {
@@ -67,7 +68,12 @@ def stage_commands(
 
     for stage, filename, scope in selected_stages(stage_ids):
         script = root / "scripts" / filename
-        targets = ["metro"] if area_value == "all" and scope == "shared" else areas
+        if scope == "shared":
+            targets = ["metro"] if area_value == "all" else areas
+        elif scope == "vancouver":
+            targets = ["vancouver"] if area_value in {"all", "vancouver"} else []
+        else:
+            targets = areas
 
         for area in targets:
             command = [sys.executable, str(script), "--area", area]

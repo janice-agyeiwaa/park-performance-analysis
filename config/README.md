@@ -25,6 +25,10 @@ sentiment table to the current park inventory even when internal park IDs
 differ. Sentiment adds parallel Stage 06–10 results and never replaces or
 combines with the rating score.
 
+The Vancouver city file also identifies the review-level sentiment data and
+official facilities and washroom tables used by Stage 11. These large source
+files remain in the configured data folder and are not committed to Git.
+
 The shared plot palette contains the four divergence colours plus separate grey
 values for missing experience and insufficient population. Scripts should read
 these values from configuration instead of redefining colours locally.
