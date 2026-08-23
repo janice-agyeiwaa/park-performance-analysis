@@ -46,6 +46,16 @@ outputs/vancouver/tables/*
 !outputs/vancouver/tables/*_sentiment.csv
 !outputs/vancouver/tables/vancouver_11_*.csv
 
+# Keep the paper-ready six-city transferability outputs.
+!outputs/metro/
+outputs/metro/*
+!outputs/metro/maps/
+outputs/metro/maps/*
+!outputs/metro/maps/six_city_divergence_comparison.png
+!outputs/metro/tables/
+outputs/metro/tables/*
+!outputs/metro/tables/six_city_transferability_summary.csv
+
 # GIS temporary and sidecar files
 *.lock
 *.aux.xml

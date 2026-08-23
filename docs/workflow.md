@@ -205,16 +205,26 @@ supply-experience figure, and an equity-strata stacked-bar figure. Captions,
 source fingerprints, thresholds, and dimensions are recorded in the Stage 10
 summary table.
 
+Running Stage 10 for `metro` also produces the manuscript transferability
+outputs from the six city-specific rating classifications:
+
+- `outputs/metro/tables/six_city_transferability_summary.csv` (Table 3); and
+- `outputs/metro/maps/six_city_divergence_comparison.png` (Figure 8).
+
+The Figure 8 panels all have the same physical size, use the shared divergence
+palette and one legend, and omit the individual-map 2x2 count matrix.
+
 ## 10. Vancouver sentiment analysis
 
-Ratings are the primary experience measure for every analysis area. Vancouver
-also uses a Place ID-level sentiment table containing `PlaceID`,
+The shared transferability workflow uses ratings for all six cities. The
+Vancouver primary-analysis branch adds review text and sentiment to the same
+spatial core. Vancouver uses a Place ID-level sentiment table containing `PlaceID`,
 `MeanSentiment`, and `has_valid_sentiment`. Save it at
 `raw/sentiment/vancouver_park_sentiment.csv`. The Vancouver configuration uses
 `has_valid_sentiment` to retain Place IDs supported by at least 10 text reviews.
 
-The sentiment result is generated alongside the rating result. The two scores
-are not combined, and the rest of the cities remain rating-based. If the local
+The sentiment result is generated alongside Vancouver's rating result. The two
+scores are not combined, and the rest of the cities remain rating-based. If the local
 sentiment file is unavailable, set `experience.sentiment.enabled: false` in
 `config/cities/vancouver.yaml` before running Vancouver.
 

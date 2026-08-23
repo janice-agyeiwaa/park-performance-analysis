@@ -121,6 +121,11 @@ entities reachable from its populated DBs. Ratings are not weighted by review
 count in the primary measure. A DA with no eligible reachable rating retains a
 missing experience value rather than receiving zero.
 
+The 10-review cutoff is therefore applied at the Google-place level, not as a
+minimum number of parks per DA. A populated DA is classified when it reaches at
+least one eligible rated Google entity; otherwise it is labelled insufficient
+experience data.
+
 Digital salience is reported separately as the number of reviews associated
 with validated reachable Google entities per 1,000 residents. It describes the
 amount of online attention and is not used to classify satisfaction.

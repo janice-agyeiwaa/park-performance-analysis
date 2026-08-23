@@ -36,7 +36,16 @@ STYLE_VERSION = "divergence_2x2_titleless_v4"
 EQUITY_STYLE_VERSION = "equity_profiles_proposal_profile_v5"
 RELATIONSHIP_STYLE_VERSION = "proposal_figure2_rating_v3"
 STACKED_STYLE_VERSION = "equity_strata_stacked_2x3_v1"
+TRANSFERABILITY_STYLE_VERSION = "six_city_equal_2x3_v1"
 EQUITY_X_LIMIT = 0.8
+TRANSFERABILITY_CITIES = [
+    ("vancouver", "Vancouver", "Vancouver"),
+    ("burnaby", "Burnaby", "Burnaby"),
+    ("richmond", "Richmond", "Richmond"),
+    ("surrey", "Surrey", "Surrey"),
+    ("new_westminster", "New Westminster", "New Westminster"),
+    ("coquitlam", "Coquitlam", "Coquitlam"),
+]
 CLASS_ORDER = [
     "HH",
     "HL",
@@ -126,6 +135,13 @@ def figure_paths(
         )
         paths[f"{variant}_stacked_png"] = (
             base / "figures" / f"{slug}_equity_strata_stacked{suffix}.png"
+        )
+    if slug == "metro":
+        paths["transferability_map_png"] = (
+            base / "maps" / "six_city_divergence_comparison.png"
+        )
+        paths["transferability_table_csv"] = (
+            base / "tables" / "six_city_transferability_summary.csv"
         )
     return paths
 
@@ -451,6 +467,194 @@ def render_map(
         ),
         "palette_json": json.dumps(palette, sort_keys=True),
         **{f"{name}_da_count": counts[name] for name in CLASS_ORDER},
+    }
+
+
+def build_transferability_summary() -> pd.DataFrame:
+    """Build the paper's six-city Table 3 from city-specific classifications."""
+    metro_config = load_config("metro")
+    parks = gpd.read_file(data_path(metro_config, "parks"), layer="parks_cleaned")
+    rows: list[dict[str, Any]] = []
+    for slug, city_name, municipality in TRANSFERABILITY_CITIES:
+        config = load_config(slug)
+        source = divergence_path(config)
+        if not source.exists():
+            raise FileNotFoundError(f"Missing Stage 07 city classification: {source}")
+        frame = gpd.read_file(source, layer="da_divergence")
+        required = {
+            "da_pop",
+            "divergence_class",
+            "experience_rating_mean",
+            "supply_area_threshold",
+            "experience_rating_threshold",
+        }
+        missing = required - set(frame.columns)
+        if missing:
+            raise ValueError(
+                f"{city_name} Stage 07 data are missing: {', '.join(sorted(missing))}"
+            )
+        classes = frame["divergence_class"].astype("string")
+        population = pd.to_numeric(frame["da_pop"], errors="raise")
+        populated = population.gt(0)
+        classified = populated & classes.isin(["HH", "HL", "LH", "LL"])
+        classified_n = int(classified.sum())
+        populated_n = int(populated.sum())
+        if classified_n == 0 or populated_n == 0:
+            raise ValueError(f"{city_name} has no classified populated DAs")
+        counts = {
+            name: int((classified & classes.eq(name)).sum())
+            for name in ["HH", "HL", "LH", "LL"]
+        }
+        rating = pd.to_numeric(frame["experience_rating_mean"], errors="coerce")
+        supply_threshold = _single_numeric(
+            frame.loc[populated], "supply_area_threshold"
+        )
+        rating_threshold = _single_numeric(
+            frame.loc[classified], "experience_rating_threshold"
+        )
+        rows.append(
+            {
+                "City": city_name,
+                "DAs classified (%)": round(classified_n / populated_n * 100, 1),
+                "High supply (%)": round(
+                    (counts["HH"] + counts["HL"]) / classified_n * 100, 1
+                ),
+                "Mean Google star rating": round(float(rating.loc[classified].mean()), 2),
+                "HH (%)": round(counts["HH"] / classified_n * 100, 1),
+                "HL (%)": round(counts["HL"] / classified_n * 100, 1),
+                "LH (%)": round(counts["LH"] / classified_n * 100, 1),
+                "LL (%)": round(counts["LL"] / classified_n * 100, 1),
+                "Total populated DAs (n)": populated_n,
+                "Classified DAs (n)": classified_n,
+                "Excluded: no eligible reachable rating (n)": int(
+                    (populated & classes.eq("insufficient_experience")).sum()
+                ),
+                "Cleaned park inventory (n)": int(
+                    parks.loc[parks["municipality"].eq(municipality), "park_id"].nunique()
+                ),
+                "Minimum Google reviews per rated place": int(
+                    config["analysis"]["minimum_google_reviews"]
+                ),
+                "Accessible park area median (ha/1,000)": supply_threshold,
+                "Google star rating median": rating_threshold,
+                "Percentage denominator": "classified DAs",
+                "Classification rule": (
+                    "city-specific accessible-area and DA mean-rating medians; "
+                    "high supply also requires >=80% park coverage"
+                ),
+                "source_divergence_sha256": _sha256(source),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def render_transferability_map(config: dict[str, Any], destination: Path) -> dict[str, Any]:
+    """Render Figure 8 as six equal panels using each city's own thresholds."""
+    if config["analysis_area"]["slug"] != "metro":
+        raise ValueError("The six-city comparison must use the metro output folder")
+    palette = _palette(config)
+    dpi = int(config["plot"]["dpi"])
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(2, 3, figsize=(12, 8.2))
+    draw_order = [
+        "HH",
+        "LH",
+        "HL",
+        "LL",
+        "insufficient_experience",
+        "insufficient_population",
+    ]
+    for axis, (slug, city_name, _) in zip(axes.flat, TRANSFERABILITY_CITIES):
+        city_config = load_config(slug)
+        divergence, parks, _, _, _ = _source_data(city_config, "rating")
+        for class_name in draw_order:
+            subset = divergence.loc[
+                divergence["divergence_class"].eq(class_name)
+            ]
+            if not subset.empty:
+                subset.plot(
+                    ax=axis,
+                    color=palette[class_name],
+                    edgecolor="white",
+                    linewidth=0.18,
+                    zorder=1,
+                )
+        parks.plot(
+            ax=axis,
+            facecolor="none",
+            edgecolor="#2D6A2D",
+            linewidth=0.45,
+            zorder=2,
+        )
+        xmin, ymin, xmax, ymax = divergence.total_bounds
+        x_pad = max((xmax - xmin) * 0.02, 1)
+        y_pad = max((ymax - ymin) * 0.02, 1)
+        axis.set_xlim(xmin - x_pad, xmax + x_pad)
+        axis.set_ylim(ymin - y_pad, ymax + y_pad)
+        axis.set_title(city_name, fontsize=12, fontweight="bold", pad=3)
+        axis.set_axis_off()
+
+    legend_order = ["HH", "HL", "LH", "LL", "insufficient_experience"]
+    legend_labels = {
+        "HH": "High supply / high experience",
+        "HL": "High supply / low experience",
+        "LH": "Low supply / high experience",
+        "LL": "Low supply / low experience",
+        "insufficient_experience": "Insufficient experience data",
+    }
+    handles = [
+        mpatches.Patch(color=palette[name], label=legend_labels[name])
+        for name in legend_order
+    ]
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        ncol=3,
+        frameon=False,
+        fontsize=9,
+        bbox_to_anchor=(0.5, 0.015),
+    )
+    fig.subplots_adjust(
+        left=0.015, right=0.985, top=0.97, bottom=0.12, wspace=0.05, hspace=0.10
+    )
+    fig.savefig(destination, dpi=dpi, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    width, height = _png_dimensions(destination)
+    return {
+        "style_version": TRANSFERABILITY_STYLE_VERSION,
+        "width_px": width,
+        "height_px": height,
+        "file_size_bytes": destination.stat().st_size,
+    }
+
+
+def validate_transferability(paths: dict[str, Path]) -> dict[str, Any]:
+    table_path = paths["transferability_table_csv"]
+    map_path = paths["transferability_map_png"]
+    table = pd.read_csv(table_path)
+    expected_cities = [city for _, city, _ in TRANSFERABILITY_CITIES]
+    if table["City"].tolist() != expected_cities:
+        raise ValueError("The six-city transferability table has the wrong city order")
+    shares = table[["HH (%)", "HL (%)", "LH (%)", "LL (%)"]].sum(axis=1)
+    if not np.allclose(shares, 100, atol=0.2):
+        raise ValueError("Table 3 quadrant percentages do not sum to 100%")
+    for slug, city_name, _ in TRANSFERABILITY_CITIES:
+        observed = table.loc[
+            table["City"].eq(city_name), "source_divergence_sha256"
+        ].iloc[0]
+        if observed != _sha256(divergence_path(load_config(slug))):
+            raise ValueError(f"Table 3 is stale relative to {city_name} Stage 07")
+    width, height = _png_dimensions(map_path)
+    if width < 2500 or height < 1600 or map_path.stat().st_size < 50_000:
+        raise ValueError(
+            f"Six-city comparison map is unexpectedly small: {width}x{height}"
+        )
+    return {
+        "style_version": TRANSFERABILITY_STYLE_VERSION,
+        "width_px": width,
+        "height_px": height,
+        "file_size_bytes": map_path.stat().st_size,
+        "table_rows": len(table),
     }
 
 
@@ -1078,6 +1282,8 @@ def validate_figure(
             "palette_json": row["palette_json"],
             **{f"{name}_da_count": counts[name] for name in CLASS_ORDER},
         }
+    if config["analysis_area"]["slug"] == "metro":
+        validate_transferability(paths)
     return validated
 
 
@@ -1103,6 +1309,16 @@ def build_figure(
                     config, temp_paths[f"{variant}_stacked_png"], variant
                 ),
             }
+        if slug == "metro":
+            temp_paths["transferability_table_csv"].parent.mkdir(
+                parents=True, exist_ok=True
+            )
+            build_transferability_summary().to_csv(
+                temp_paths["transferability_table_csv"], index=False
+            )
+            render_transferability_map(
+                config, temp_paths["transferability_map_png"]
+            )
         write_summary(config, temp_paths, metrics, "rebuilt")
         metrics = validate_figure(config, temp_paths)
         for key, target in final_paths.items():
@@ -1148,6 +1364,14 @@ def main(area: str, force: bool = False) -> int:
         print(f"Saved: {paths[f'{variant}_equity_png']}")
         print(f"Saved: {paths[f'{variant}_relationships_png']}")
         print(f"Saved: {paths[f'{variant}_stacked_png']}")
+    if slug == "metro":
+        transferability = validate_transferability(paths)
+        print(
+            "Six-city comparison size: "
+            f"{transferability['width_px']:,} Ã— {transferability['height_px']:,} pixels"
+        )
+        print(f"Saved: {paths['transferability_map_png']}")
+        print(f"Saved: {paths['transferability_table_csv']}")
     return 0
 
 

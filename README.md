@@ -45,11 +45,13 @@ regression.
 7. Classify DAs as HH, HL, LH, LL, or insufficient experience data.
 8. Join median household income, five Census equity rates, and Can-ALE to each DA.
 9. Run the statistical analyses.
-10. Produce city and combined-study-area maps and manuscript figures.
+10. Produce city and combined-study-area maps, Table 3, Figure 8, and other
+    manuscript figures.
 11. For Vancouver, validate sentiment and analyse perceived park amenities.
 
-Google star ratings are the primary experience measure. Vancouver sentiment is
-a parallel sensitivity measure linked by Google Place ID. It uses the same
+Google star ratings form the shared six-city transferability workflow.
+Vancouver sentiment is the primary paper branch for Sections 4.1-4.3 and is
+linked by Google Place ID. It uses the same
 Stage 06–10 scripts and writes separate `_sentiment` outputs. The single
 Vancouver-only Stage 11 contains the review-level validation and amenity work
 that cannot be run for the other cities without comparable text-review data.
@@ -62,6 +64,19 @@ that cannot be run for the other cities without comparable text-review data.
 - `config/cities/`: one small configuration file per municipality.
 - [`config/metro.yaml`](config/metro.yaml): combined six-city analysis scope.
 - [`data/README.md`](data/README.md): expected input data and Git rules.
+
+## Project origin and development
+
+This repository extends the original Vancouver park-performance framework
+developed by Keun Park:
+
+https://github.com/healer02/park-performance-framework
+
+The original framework was adapted into a reproducible, configuration-driven
+pipeline for six Metro Vancouver municipalities. Major extensions include
+multi-city processing, shared network preparation, Google-rating-based park
+experience, combined-area analysis, equity indicators, statistical analysis,
+and standardized manuscript outputs.
 
 ## Environment
 
