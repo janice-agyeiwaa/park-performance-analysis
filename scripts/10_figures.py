@@ -33,9 +33,9 @@ from project_config import (
 
 
 STYLE_VERSION = "divergence_2x2_titleless_v4"
-EQUITY_STYLE_VERSION = "equity_profiles_proposal_profile_v5"
+EQUITY_STYLE_VERSION = "equity_profiles_proposal_profile_v6"
 RELATIONSHIP_STYLE_VERSION = "proposal_figure2_rating_v3"
-STACKED_STYLE_VERSION = "equity_strata_stacked_2x3_v1"
+STACKED_STYLE_VERSION = "equity_strata_stacked_dynamic_v2"
 TRANSFERABILITY_STYLE_VERSION = "six_city_equal_2x3_v1"
 EQUITY_X_LIMIT = 0.8
 TRANSFERABILITY_CITIES = [
@@ -65,6 +65,7 @@ CLASS_LABELS = {
 EQUITY_VARIABLES = [
     ("pct_bachelor_plus", "Education (bachelor's+)"),
     ("ALE_index", "Active living environment"),
+    ("pct_age_0_14", "Children aged 0-14"),
     ("pct_age_65plus", "Age 65+"),
     ("pct_LIM_AT", "Low income (LIM-AT)"),
     ("pct_immigrant", "Immigrant share"),
@@ -80,6 +81,7 @@ SHORT_CLASS_LABELS = {
 STRATUM_LABELS = {
     "pct_bachelor_plus": ["Low (<30%)", "Middle (30–50%)", "High (>50%)"],
     "ALE_index": ["Low", "Middle", "High"],
+    "pct_age_0_14": ["Low (<10%)", "Middle (10–20%)", "High (>20%)"],
     "pct_age_65plus": ["Younger (<10%)", "Middle (10–20%)", "Older (>20%)"],
     "pct_LIM_AT": ["Low (<20%)", "Middle (20–35%)", "High (>35%)"],
     "pct_immigrant": ["Low (<30%)", "Middle (30–50%)", "High (>50%)"],
@@ -242,9 +244,8 @@ def _equity_caption(
         f"{classified_da_count:,} classified dissemination areas), using "
         f"{score_label} as experience. Variables are ordered by the difference "
         f"between higher- and lower-experience neighbourhoods. Asterisks indicate "
-        f"chi-square association test of equity strata and divergence "
-        f"quadrant (* p<.05, ** p<.01, *** p<.001); Monte Carlo permutation "
-        f"p-values are used when expected-count assumptions are not met. Each indicator "
+        f"Kruskal-Wallis comparisons of the continuous indicator across divergence "
+        f"quadrants (* p<.05, ** p<.01, *** p<.001). Each indicator "
         f"is standardized across classified "
         f"DAs within the analysis area; positive values are above the area mean. "
         f"Census indicators use published 2021 Census Profile rates, and active "
@@ -678,10 +679,14 @@ def _equity_source(
         "profile_test",
         "profile_test_statistic",
         "profile_test_p_value",
+        "profile_test_eta_squared",
         "profile_test_p_method",
-        "profile_test_expected_count_assumptions_met",
-        "profile_test_cramers_v",
         "significance_marker",
+        "strata_test",
+        "strata_test_statistic",
+        "strata_test_p_value",
+        "strata_test_cramers_v",
+        "strata_significance_marker",
         "experience_mean_difference",
     }
     missing = required - set(profile.columns)
@@ -691,7 +696,9 @@ def _equity_source(
         )
     slug = config["analysis_area"]["slug"]
     if len(profile) != len(EQUITY_VARIABLES) * len(EQUITY_CLASS_ORDER):
-        raise ValueError("Stage 08 equity profile does not contain all 24 combinations")
+        raise ValueError(
+            "Stage 08 equity profile does not contain every variable-class combination"
+        )
     if not profile["analysis_area"].eq(slug).all():
         raise ValueError("Stage 08 equity profile has the wrong analysis area")
     if not profile["experience_variant"].eq(variant).all():
@@ -708,9 +715,13 @@ def _equity_source(
     ).all():
         raise ValueError("Stage 08 equity standardization scope is unexpected")
     if not profile["profile_test"].eq(
-        "Chi-square association of equity strata and divergence quadrant"
+        "Kruskal-Wallis comparison of continuous indicator across divergence quadrants"
     ).all():
         raise ValueError("Stage 08 equity profile uses an outdated star test")
+    if not profile["strata_test"].eq(
+        "Chi-square association of equity strata and divergence quadrant"
+    ).all():
+        raise ValueError("Stage 08 equity profile uses an outdated strata test")
     profile["class_da_count"] = pd.to_numeric(
         profile["class_da_count"], errors="raise"
     ).astype("int64")
@@ -722,8 +733,17 @@ def _equity_source(
     profile["profile_test_statistic"] = pd.to_numeric(
         profile["profile_test_statistic"], errors="coerce"
     )
-    profile["profile_test_cramers_v"] = pd.to_numeric(
-        profile["profile_test_cramers_v"], errors="coerce"
+    profile["profile_test_eta_squared"] = pd.to_numeric(
+        profile["profile_test_eta_squared"], errors="coerce"
+    )
+    profile["strata_test_statistic"] = pd.to_numeric(
+        profile["strata_test_statistic"], errors="coerce"
+    )
+    profile["strata_test_p_value"] = pd.to_numeric(
+        profile["strata_test_p_value"], errors="coerce"
+    )
+    profile["strata_test_cramers_v"] = pd.to_numeric(
+        profile["strata_test_cramers_v"], errors="coerce"
     )
     profile["experience_mean_difference"] = pd.to_numeric(
         profile["experience_mean_difference"], errors="coerce"
@@ -754,7 +774,7 @@ def render_equity(
         ascending=False
     ).index.tolist()
     y_positions = np.arange(len(profile_order))[::-1]
-    fig, ax = plt.subplots(figsize=(7.4, 5.2))
+    fig, ax = plt.subplots(figsize=(7.4, 5.8))
     for y_position, field in zip(y_positions, profile_order, strict=True):
         values = pd.to_numeric(
             profile.loc[profile["variable"].eq(field), "mean_z"], errors="coerce"
@@ -1006,8 +1026,8 @@ def _stacked_caption(config: dict[str, Any], variant: str) -> str:
         f"strata in {config['analysis_area']['name']}, using "
         f"{_variant_spec(variant)['score_label']} as experience. Bars show the "
         f"percentage of classified dissemination areas within each stratum. "
-        f"Asterisks report the same assumption-aware chi-square tests used in "
-        f"the neighbourhood-profile figure (* p<.05, ** p<.01, *** p<.001)."
+        f"Asterisks report assumption-aware chi-square tests of equity strata "
+        f"and divergence class (* p<.05, ** p<.01, *** p<.001)."
     )
 
 
@@ -1024,13 +1044,21 @@ def render_equity_stacked(
     classified = classes.isin(EQUITY_CLASS_ORDER)
     markers = (
         profile.drop_duplicates("variable")
-        .set_index("variable")["significance_marker"]
+        .set_index("variable")["strata_significance_marker"]
         .fillna("")
         .astype(str)
     )
     test_rows = profile.drop_duplicates("variable").set_index("variable")
-    fig, axes = plt.subplots(2, 3, figsize=(10.8, 6.7), sharex=True)
-    for ax, (field, label) in zip(axes.flat, EQUITY_VARIABLES, strict=True):
+    column_count = 3
+    row_count = int(np.ceil(len(EQUITY_VARIABLES) / column_count))
+    fig, axes = plt.subplots(
+        row_count,
+        column_count,
+        figsize=(10.8, 3.2 * row_count),
+        sharex=False,
+        squeeze=False,
+    )
+    for ax, (field, label) in zip(axes.flat, EQUITY_VARIABLES):
         strata = equity_strata(frame[field], field)
         valid = classified & strata.notna()
         table = pd.crosstab(strata.loc[valid], classes.loc[valid])
@@ -1065,9 +1093,9 @@ def render_equity_stacked(
         marker = markers.get(field, "")
         test = test_rows.loc[field]
         ax.set_title(
-            f"{label}\nχ²={test['profile_test_statistic']:.1f}, "
-            f"p={test['profile_test_p_value']:.3g} {marker}, "
-            f"V={test['profile_test_cramers_v']:.2f}".rstrip(),
+            f"{label}\nχ²={test['strata_test_statistic']:.1f}, "
+            f"p={test['strata_test_p_value']:.3g} {marker}, "
+            f"V={test['strata_test_cramers_v']:.2f}".rstrip(),
             fontsize=8.7,
             pad=5,
         )
@@ -1078,8 +1106,12 @@ def render_equity_stacked(
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(axis="y", labelsize=8)
-    axes[0, 0].set_ylabel("Classified DAs within stratum (%)", fontsize=8.5)
-    axes[1, 0].set_ylabel("Classified DAs within stratum (%)", fontsize=8.5)
+    for row_index in range(row_count):
+        axes[row_index, 0].set_ylabel(
+            "Classified DAs within stratum (%)", fontsize=8.5
+        )
+    for unused in axes.flat[len(EQUITY_VARIABLES) :]:
+        unused.set_visible(False)
     handles = [
         mpatches.Patch(color=palette[name], label=SHORT_CLASS_LABELS[name])
         for name in EQUITY_CLASS_ORDER
@@ -1093,7 +1125,7 @@ def render_equity_stacked(
         fontsize=8.5,
     )
     fig.subplots_adjust(
-        left=0.07, right=0.99, bottom=0.18, top=0.98, hspace=0.42, wspace=0.22
+        left=0.07, right=0.99, bottom=0.12, top=0.98, hspace=0.48, wspace=0.22
     )
     fig.savefig(destination, dpi=dpi, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -1323,6 +1355,8 @@ def build_figure(
         metrics = validate_figure(config, temp_paths)
         for key, target in final_paths.items():
             target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists() and _sha256(temp_paths[key]) == _sha256(target):
+                continue
             os.replace(temp_paths[key], target)
     return metrics
 

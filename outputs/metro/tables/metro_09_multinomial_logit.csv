@@ -1,16 +1,19 @@
-analysis_area,outcome_vs_LL,predictor,predictor_label,odds_ratio,ci_lower,ci_upper,p_value,significance
-Six-city Metro Vancouver study area,HH,pct_visible_minority,Visible minority (%),0.7737651119921987,0.6664036345040685,0.8984231440782224,0.000764047333972016,***
-Six-city Metro Vancouver study area,HH,pct_age_65plus,Age 65+ (%),1.2991286622379452,1.1318209922329,1.4911680315440379,0.0001988884071733515,***
-Six-city Metro Vancouver study area,HH,pct_LIM_AT,LIM-AT (%),0.9777376922192422,0.8497188112846412,1.125043934641075,0.7531873178038913,ns
-Six-city Metro Vancouver study area,HH,pct_bachelor_plus,Education (bachelor's+),1.0569102662028564,0.9047536304884448,1.2346557926514554,0.4852302185529339,ns
-Six-city Metro Vancouver study area,HH,ALE_index,Active living environment,0.7091366805418472,0.6013155970261419,0.8362910161933611,4.415363823965007e-05,***
-Six-city Metro Vancouver study area,LH,pct_visible_minority,Visible minority (%),0.8905840291876608,0.7710146758014086,1.0286962595358151,0.11517210447208398,ns
-Six-city Metro Vancouver study area,LH,pct_age_65plus,Age 65+ (%),1.1603117203405307,1.009299378488738,1.3339186737393045,0.03660726276985425,*
-Six-city Metro Vancouver study area,LH,pct_LIM_AT,LIM-AT (%),0.9147722673576598,0.7936467387398166,1.0543838464647266,0.21898217751891513,ns
-Six-city Metro Vancouver study area,LH,pct_bachelor_plus,Education (bachelor's+),1.0721370201174258,0.9215583693522116,1.247319570993938,0.3670211651821247,ns
-Six-city Metro Vancouver study area,LH,ALE_index,Active living environment,0.7248007990021323,0.6187224886836002,0.8490659509594353,6.70217186568905e-05,***
-Six-city Metro Vancouver study area,HL,pct_visible_minority,Visible minority (%),1.061486098152404,0.8973881708661847,1.2555912515352647,0.48617121939680075,ns
-Six-city Metro Vancouver study area,HL,pct_age_65plus,Age 65+ (%),1.192706288910525,1.0172311747442784,1.3984513323280043,0.02997548058522341,*
-Six-city Metro Vancouver study area,HL,pct_LIM_AT,LIM-AT (%),0.9832316254065612,0.8399175635472474,1.1509991827254442,0.8333650656627025,ns
-Six-city Metro Vancouver study area,HL,pct_bachelor_plus,Education (bachelor's+),0.8576708842572633,0.7174159154714074,1.0253457301951274,0.09193804094842764,ns
-Six-city Metro Vancouver study area,HL,ALE_index,Active living environment,0.7590794497461211,0.6216484284447088,0.9268930550801239,0.00683071267216749,**
+analysis_area,experience_variant,outcome_vs_LL,predictor,predictor_label,odds_ratio,ci_lower,ci_upper,p_value,significance
+Six-city Metro Vancouver study area,rating,HH,pct_age_0_14,Children aged 0-14 (%),1.4193313570905224,1.1841749096111975,1.7011857664522287,0.0001511666516652391,***
+Six-city Metro Vancouver study area,rating,HH,pct_age_65plus,Age 65+ (%),1.461442196153775,1.2548599195081982,1.702033238527398,1.0622885557348139e-06,***
+Six-city Metro Vancouver study area,rating,HH,pct_visible_minority,Visible minority (%),0.7751695176992325,0.6670936900154301,0.9007547068181112,0.0008861457556942539,***
+Six-city Metro Vancouver study area,rating,HH,pct_LIM_AT,LIM-AT (%),1.0360582437885155,0.8970895073058428,1.1965547203264584,0.62975314901633,ns
+Six-city Metro Vancouver study area,rating,HH,pct_bachelor_plus,Education (bachelor's+),1.0911621010340742,0.9326789131615689,1.276575157786204,0.2758959598786539,ns
+Six-city Metro Vancouver study area,rating,HH,ALE_index,Active living environment,0.8444685212108651,0.7005682367801896,1.0179266570714027,0.07613162360521739,ns
+Six-city Metro Vancouver study area,rating,LH,pct_age_0_14,Children aged 0-14 (%),1.3128128815802744,1.1034186626192162,1.561943549107676,0.0021398605489760026,**
+Six-city Metro Vancouver study area,rating,LH,pct_age_65plus,Age 65+ (%),1.2725383109798571,1.0919448104540759,1.4829996327727157,0.0020258232382365897,**
+Six-city Metro Vancouver study area,rating,LH,pct_visible_minority,Visible minority (%),0.8913516494628657,0.7713555449552191,1.0300149758387962,0.11896907720318252,ns
+Six-city Metro Vancouver study area,rating,LH,pct_LIM_AT,LIM-AT (%),0.9585567539584637,0.8283614274014722,1.1092151567724648,0.5698314146601897,ns
+Six-city Metro Vancouver study area,rating,LH,pct_bachelor_plus,Education (bachelor's+),1.0982813900065376,0.9426792694826731,1.2795677710157425,0.22909267562928182,ns
+Six-city Metro Vancouver study area,rating,LH,ALE_index,Active living environment,0.8301171386891416,0.6930773262488116,0.9942533651693373,0.0431136769580914,*
+Six-city Metro Vancouver study area,rating,HL,pct_age_0_14,Children aged 0-14 (%),1.2342247589068096,1.004740868392422,1.5161230158138765,0.04495626925038268,*
+Six-city Metro Vancouver study area,rating,HL,pct_age_65plus,Age 65+ (%),1.2804578676085823,1.0719869267151714,1.5294704719438752,0.0063969389046310875,**
+Six-city Metro Vancouver study area,rating,HL,pct_visible_minority,Visible minority (%),1.0618021145970926,0.8971414952801909,1.2566844098664123,0.4854853576303094,ns
+Six-city Metro Vancouver study area,rating,HL,pct_LIM_AT,LIM-AT (%),1.0177854300186924,0.8659757400991366,1.196208084812799,0.83061373427461,ns
+Six-city Metro Vancouver study area,rating,HL,pct_bachelor_plus,Education (bachelor's+),0.8748523501758924,0.7305170006157352,1.0477054387005,0.14611202396615244,ns
+Six-city Metro Vancouver study area,rating,HL,ALE_index,Active living environment,0.8417837602210538,0.6703875186914225,1.0570004351439355,0.13813926344917588,ns

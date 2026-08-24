@@ -1,16 +1,19 @@
-analysis_area,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
-Surrey,HH,Visible minority (%),0.639857294751472,"[0.46, 0.88]",0.006322798862658395,**,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HH,Age 65+ (%),1.1436015980366592,"[0.81, 1.62]",0.4478735458548919,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HH,LIM-AT (%),0.9967953403799891,"[0.73, 1.37]",0.9841672483037034,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HH,Education (bachelor's+),1.1983196760144073,"[0.89, 1.61]",0.23032878861396755,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HH,Active living environment,1.0181387566233013,"[0.75, 1.38]",0.9070265742117245,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,LH,Visible minority (%),0.796200056712259,"[0.58, 1.10]",0.1676193777576389,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,LH,Age 65+ (%),1.2457846537307624,"[0.88, 1.77]",0.21705481017603767,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,LH,LIM-AT (%),1.0869709733637352,"[0.80, 1.49]",0.6011744849003184,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,LH,Education (bachelor's+),0.9934495027664298,"[0.74, 1.34]",0.9653395239422737,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,LH,Active living environment,0.9062866412694192,"[0.67, 1.23]",0.5273526413526899,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HL,Visible minority (%),1.125002389908071,"[0.78, 1.63]",0.533087000005589,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HL,Age 65+ (%),1.165604344870003,"[0.78, 1.75]",0.45745200761707583,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HL,LIM-AT (%),1.2261861889581047,"[0.88, 1.71]",0.23192196443846436,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HL,Education (bachelor's+),0.9033603487753694,"[0.65, 1.25]",0.536330962238259,ns,LL — Low supply / low experience,378,0.025426582120622765
-Surrey,HL,Active living environment,0.8317794405072781,"[0.59, 1.16]",0.2834246482139291,ns,LL — Low supply / low experience,378,0.025426582120622765
+analysis_area,experience_variant,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
+Surrey,rating,HH,Children aged 0-14 (%),1.4081996622220716,"[0.94, 2.11]",0.09555661630689515,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HH,Age 65+ (%),1.492579410077174,"[0.93, 2.40]",0.09914329264107609,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HH,Visible minority (%),0.7260041851586574,"[0.51, 1.03]",0.07557956726723115,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HH,LIM-AT (%),1.0463421961584436,"[0.75, 1.45]",0.7857455078611033,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HH,Education (bachelor's+),1.1874009563207049,"[0.88, 1.60]",0.25771610419831414,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HH,Active living environment,1.0504900422441632,"[0.77, 1.43]",0.7517251723782042,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,Children aged 0-14 (%),1.3310394284619542,"[0.89, 2.00]",0.16742662558286492,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,Age 65+ (%),1.5608137081639086,"[0.97, 2.52]",0.06821962893373074,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,Visible minority (%),0.8848615357211578,"[0.62, 1.26]",0.49967362974457796,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,LIM-AT (%),1.1309194306687338,"[0.82, 1.56]",0.4545806304485871,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,Education (bachelor's+),0.9870225763016776,"[0.73, 1.33]",0.9315510269689765,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,LH,Active living environment,0.9313511116308856,"[0.68, 1.27]",0.6501256287875197,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,Children aged 0-14 (%),1.402448470901973,"[0.91, 2.17]",0.12685180353768263,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,Age 65+ (%),1.5200944631668698,"[0.89, 2.59]",0.12405460389429948,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,Visible minority (%),1.2699966003654264,"[0.85, 1.90]",0.2421868706486665,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,LIM-AT (%),1.2753131380158067,"[0.90, 1.80]",0.16559768020440435,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,Education (bachelor's+),0.896902394333909,"[0.65, 1.24]",0.5111744609488704,ns,LL — Low supply / low experience,378,0.028913610264488354
+Surrey,rating,HL,Active living environment,0.8575799709199745,"[0.61, 1.20]",0.3754365589345592,ns,LL — Low supply / low experience,378,0.028913610264488354

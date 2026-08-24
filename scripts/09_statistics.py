@@ -15,14 +15,20 @@ import statsmodels.api as sm
 from scipy.stats import spearmanr
 from statsmodels.stats.outliers_influence import variance_inflation_factor
 
-from equity_methods import CLASS_ORDER, chi_square_association, equity_strata
+from equity_methods import (
+    CLASS_ORDER,
+    chi_square_association,
+    equity_strata,
+    kruskal_wallis_association,
+)
 from project_config import ConfigError, inherited_temp_directory, load_config, output_root, workspace_data_root
 
 
 MODEL_CLASS_ORDER = ["LL", "HH", "LH", "HL"]
 MODEL_PREDICTORS = [
-    ("pct_visible_minority", "Visible minority (%)"),
+    ("pct_age_0_14", "Children aged 0-14 (%)"),
     ("pct_age_65plus", "Age 65+ (%)"),
+    ("pct_visible_minority", "Visible minority (%)"),
     ("pct_LIM_AT", "LIM-AT (%)"),
     ("pct_bachelor_plus", "Education (bachelor's+)"),
     ("ALE_index", "Active living environment"),
@@ -38,6 +44,7 @@ DESCRIPTIVE_COMMON_VARIABLES = [
     ("medhhinc", "Median household income", "2020 dollars"),
     ("pct_bachelor_plus", "Education (bachelor's+)", "%"),
     ("ALE_index", "Active living environment", "index"),
+    ("pct_age_0_14", "Children aged 0-14", "%"),
     ("pct_age_65plus", "Age 65+", "%"),
     ("pct_LIM_AT", "Low income (LIM-AT)", "%"),
     ("pct_immigrant", "Immigrant share", "%"),
@@ -92,6 +99,7 @@ def _paths(config: dict[str, Any], variant: str = "rating") -> dict[str, Path]:
         "descriptive": base / f"{slug}_09_descriptive_statistics{suffix}.csv",
         "spearman": base / f"{slug}_09_spearman{suffix}.csv",
         "moran": base / f"{slug}_09_global_moran{suffix}.csv",
+        "kruskal": base / f"{slug}_09_equity_kruskal_wallis{suffix}.csv",
         "chi_square": base / f"{slug}_09_equity_chi_square{suffix}.csv",
         "vif": base / f"{slug}_09_vif{suffix}.csv",
         "multinomial": base / f"{slug}_09_multinomial_logit{suffix}.csv",
@@ -349,6 +357,7 @@ def _chi_square(
         ("medhhinc", "Median household income"),
         ("pct_bachelor_plus", "Education (bachelor's+)"),
         ("ALE_index", "Active living environment"),
+        ("pct_age_0_14", "Children aged 0-14"),
         ("pct_age_65plus", "Age 65+"),
         ("pct_LIM_AT", "Low income (LIM-AT)"),
         ("pct_immigrant", "Immigrant share"),
@@ -387,6 +396,40 @@ def _chi_square(
             "monte_carlo_iterations": test["monte_carlo_iterations"],
             "significance": _significance_marker(float(test["p_value"])),
             "cramers_v": test["cramers_v"],
+        })
+    return pd.DataFrame(rows)
+
+
+def _kruskal_wallis(
+    frame: pd.DataFrame, area: str, spec: dict[str, str]
+) -> pd.DataFrame:
+    variables = [
+        ("pct_bachelor_plus", "Education (bachelor's+)"),
+        ("ALE_index", "Active living environment"),
+        ("pct_age_0_14", "Children aged 0-14"),
+        ("pct_age_65plus", "Age 65+"),
+        ("pct_LIM_AT", "Low income (LIM-AT)"),
+        ("pct_immigrant", "Immigrant share"),
+        ("pct_visible_minority", "Visible minority"),
+    ]
+    class_column = spec["class_column"]
+    rows = []
+    for field, label in variables:
+        test = kruskal_wallis_association(frame[field], frame[class_column])
+        rows.append({
+            "analysis_area": area,
+            "experience_variant": spec["name"],
+            "variable": field,
+            "variable_label": label,
+            "test": "Kruskal-Wallis comparison across divergence quadrants",
+            "n": test["n"],
+            "group_count": test["group_count"],
+            "h_statistic": test["statistic"],
+            "degrees_of_freedom": test["degrees_of_freedom"],
+            "p_value": test["p_value"],
+            "p_value_method": test["p_value_method"],
+            "eta_squared": test["eta_squared"],
+            "significance": _significance_marker(float(test["p_value"])),
         })
     return pd.DataFrame(rows)
 
@@ -531,6 +574,7 @@ def main(area: str, force: bool = False) -> int:
         descriptive = _descriptive_statistics(frame, area_name, spec)
         spearman = _spearman(frame, area_name, spec)
         moran = _global_moran(frame, geometry, area_name, area_slug, spec)
+        kruskal_table = _kruskal_wallis(frame, area_name, spec)
         chi_square = _chi_square(frame, area_name, area_slug, spec)
         vif, multinomial, model_fit = _fit_models(frame, area_name, spec)
         multinomial_formatted = _format_multinomial(multinomial, model_fit)
@@ -540,6 +584,7 @@ def main(area: str, force: bool = False) -> int:
             "descriptive_variables": len(descriptive),
             "spearman_tests": len(spearman),
             "global_moran_tests": len(moran),
+            "kruskal_wallis_tests": len(kruskal_table),
             "chi_square_tests": len(chi_square),
             "model_status": model_fit.loc[0, "status"],
             "model_n": model_fit.loc[0, "n"],
@@ -548,6 +593,7 @@ def main(area: str, force: bool = False) -> int:
             "descriptive": descriptive,
             "spearman": spearman,
             "moran": moran,
+            "kruskal": kruskal_table,
             "chi_square": chi_square,
             "vif": vif,
             "multinomial": multinomial,
@@ -559,6 +605,7 @@ def main(area: str, force: bool = False) -> int:
         print(f"Descriptive table: {paths['descriptive']}")
         print(f"Spearman table: {paths['spearman']}")
         print(f"Global Moran table: {paths['moran']}")
+        print(f"Equity Kruskal-Wallis table: {paths['kruskal']}")
         print(f"Equity chi-square table: {paths['chi_square']}")
         print(f"Model fit: {paths['model_fit']}")
     return 0

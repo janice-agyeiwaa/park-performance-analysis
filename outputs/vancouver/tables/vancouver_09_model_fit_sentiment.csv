@@ -1,2 +1,2 @@
 analysis_area,experience_variant,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status,log_likelihood,null_log_likelihood,likelihood_ratio_p_value,mcfadden_r2,cox_snell_r2,nagelkerke_r2
-Vancouver,sentiment,Multinomial logit; reference = LL,828,195,226,133,274,100,20,True,fitted,-1085.030072979092,-1121.6535329241801,1.1719580504525895e-09,0.03265131243300223,0.08466253146796088,0.09070171104617206
+Vancouver,sentiment,Multinomial logit; reference = LL,828,195,226,133,274,100,20,True,fitted,-1080.5017922096843,-1121.6535329241801,3.377170094009438e-10,0.03668845994467851,0.09461982433970317,0.10136928128291436

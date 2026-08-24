@@ -1,16 +1,19 @@
-analysis_area,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
-Coquitlam,HH,Visible minority (%),0.886533590419297,"[0.44, 1.77]",0.7323950987880162,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HH,Age 65+ (%),1.4524099993750714,"[0.81, 2.59]",0.2055817337344511,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HH,LIM-AT (%),1.3365202046689661,"[0.70, 2.56]",0.38307722650162,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HH,Education (bachelor's+),0.7529087526724357,"[0.40, 1.43]",0.38688475135189215,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HH,Active living environment,0.8711598555936404,"[0.45, 1.67]",0.6785845253096605,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,LH,Visible minority (%),1.1182333317973547,"[0.62, 2.03]",0.7132348903774486,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,LH,Age 65+ (%),0.9966495413671168,"[0.55, 1.80]",0.9910942137750121,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,LH,LIM-AT (%),1.2059530512866607,"[0.67, 2.17]",0.5317651977322274,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,LH,Education (bachelor's+),0.7842467003403284,"[0.46, 1.35]",0.3777442962457891,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,LH,Active living environment,0.7940289702240338,"[0.46, 1.37]",0.41023952088501514,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HL,Visible minority (%),1.1616014621057638,"[0.57, 2.38]",0.6822896527761151,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HL,Age 65+ (%),1.4043446166959515,"[0.73, 2.69]",0.30557094449965416,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HL,LIM-AT (%),0.30253785814161377,"[0.12, 0.76]",0.011268249899106861,*,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HL,Education (bachelor's+),0.8287508094935426,"[0.43, 1.60]",0.5771883200204548,ns,LL — Low supply / low experience,124,0.06358226824887636
-Coquitlam,HL,Active living environment,1.315764699922158,"[0.63, 2.75]",0.46646094156642304,ns,LL — Low supply / low experience,124,0.06358226824887636
+analysis_area,experience_variant,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
+Coquitlam,rating,HH,Children aged 0-14 (%),0.7698731335027154,"[0.36, 1.65]",0.5017177070904544,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HH,Age 65+ (%),1.3171815790898265,"[0.67, 2.59]",0.4249194647204171,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HH,Visible minority (%),0.9392837048172336,"[0.47, 1.89]",0.8607146607215761,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HH,LIM-AT (%),1.2314661174497166,"[0.62, 2.43]",0.5493565086405334,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HH,Education (bachelor's+),0.7368510796483958,"[0.38, 1.42]",0.3623927230441216,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HH,Active living environment,0.8454449083889061,"[0.44, 1.63]",0.6159157474757632,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,Children aged 0-14 (%),0.8601311211210267,"[0.47, 1.59]",0.6291351169114257,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,Age 65+ (%),0.9166483211167519,"[0.46, 1.83]",0.8046698240767052,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,Visible minority (%),1.1392637795646425,"[0.63, 2.07]",0.6683928773918284,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,LIM-AT (%),1.158907345120791,"[0.63, 2.13]",0.6338394988672102,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,Education (bachelor's+),0.7754859043544556,"[0.45, 1.34]",0.3626490284047277,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,LH,Active living environment,0.7789516256007426,"[0.45, 1.36]",0.376574992463811,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,Children aged 0-14 (%),1.7389996096998754,"[0.78, 3.85]",0.17292275617583264,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,Age 65+ (%),2.0523442097675524,"[0.89, 4.75]",0.09291133711398264,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,Visible minority (%),1.152520346415305,"[0.55, 2.42]",0.7075205144302971,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,LIM-AT (%),0.3091222696343758,"[0.12, 0.82]",0.018593196169866502,*,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,Education (bachelor's+),0.8503545075344399,"[0.45, 1.62]",0.6212795547012443,ns,LL — Low supply / low experience,124,0.07468424934889539
+Coquitlam,rating,HL,Active living environment,1.346740150373833,"[0.63, 2.90]",0.446423806185981,ns,LL — Low supply / low experience,124,0.07468424934889539

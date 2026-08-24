@@ -158,13 +158,14 @@ floating-point representation.
 
 ## Equity indicators
 
-The equity analysis uses six variables from the 2021 Census Profile and the
+The equity analysis uses seven variables from the 2021 Census Profile and the
 2021 Can-ALE index:
 
 | Indicator | Source |
 |---|---|
 | Median household income | Census characteristic 243 |
 | Bachelor’s degree or higher | Census characteristic 2008 |
+| Population aged 0 to 14 | Census characteristic 9 |
 | Population aged 65 or older | Census characteristic 24 |
 | Prevalence of LIM-AT | Census characteristic 345 |
 | Immigrant population | Census characteristic 1529 |
@@ -180,10 +181,14 @@ is standardized within the analysis area, and the mean z-score is reported for
 each divergence class. Variables are ordered by the difference between
 higher-experience classes (HH and LH) and lower-experience classes (HL and LL).
 
-For association testing, the five Census percentages use fixed low, middle,
-and high bands. Median household income uses thresholds at 60% and 140% of the
-analysis-area median. Can-ALE uses analysis-area tertiles. Strata are defined
-before restricting the data to DAs with a divergence class.
+For the continuous equity-profile dot plot, differences across HH, LH, HL, and
+LL are tested using Kruskal–Wallis tests. Eta-squared is reported as an effect
+size, and the figure uses `*` for p<.05, `**` for p<.01, and `***` for p<.001.
+
+For the separate categorized-strata analysis, the six Census percentages use
+fixed low, middle, and high bands. Median household income uses thresholds at
+60% and 140% of the analysis-area median. Can-ALE uses analysis-area tertiles.
+Strata are defined before restricting the data to DAs with a divergence class.
 
 ## Statistical analysis
 
@@ -206,17 +211,18 @@ row-standardized. Significance is estimated with 999 reproducible permutations.
 Each divergence class is tested as a separate binary indicator rather than
 assigning an artificial numeric order to the four classes.
 
-Associations between equity strata and divergence class are tested with
-Pearson’s chi-square and summarized with Cramér’s V. The asymptotic p-value is
+Associations between categorized equity strata and divergence class are tested
+with Pearson’s chi-square and summarized with Cramér’s V. The asymptotic p-value is
 used when all expected counts are at least one and at least 80% are five or
 greater. Otherwise, the p-value is estimated using 4,999 reproducible label
 permutations. Figure labels use `*` for p<.05, `**` for p<.01, and `***` for
 p<.001.
 
 Multinomial logistic regression uses LL as the reference class. Predictors are
-visible-minority share, age 65 or older, LIM-AT, bachelor’s-plus education, and
-Can-ALE, standardized within the analysis area. The combined six-city model is
-the primary regional model. A city model is fitted only when at least 100
+children aged 0 to 14, visible-minority share, age 65 or older, LIM-AT,
+bachelor’s-plus education, and Can-ALE, standardized within the analysis area.
+The combined six-city model is the primary regional model. A city model is
+fitted only when at least 100
 complete DAs are available and every divergence class contains at least 20
 complete DAs. Models that do not meet these conditions are reported as not run.
 
@@ -287,6 +293,6 @@ Amenity prevalence is compared across the sentiment-based HH, LH, HL, and LL
 classes using chi-square tests. Keyword-derived indicators are compared with
 official Vancouver facilities and washroom records using Cohen's kappa for the
 seven categories with comparable records. The amenity-adjusted multinomial
-model retains the five neighbourhood predictors from the main model and adds
+model retains the six neighbourhood predictors from the main model and adds
 eight discriminatory amenity indicators; playgrounds, washrooms, and seating
 or shelter are excluded from that model as baseline infrastructure.

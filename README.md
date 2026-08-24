@@ -43,7 +43,7 @@ regression.
    area per 1,000 residents with one area cap per park entity.
 6. Aggregate eligible Google star ratings to each DA.
 7. Classify DAs as HH, HL, LH, LL, or insufficient experience data.
-8. Join median household income, five Census equity rates, and Can-ALE to each DA.
+8. Join median household income, six Census equity rates, and Can-ALE to each DA.
 9. Run the statistical analyses.
 10. Produce city and combined-study-area maps, Table 3, Figure 8, and other
     manuscript figures.

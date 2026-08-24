@@ -6,7 +6,7 @@ import hashlib
 
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2_contingency
+from scipy.stats import chi2_contingency, kruskal
 
 
 CLASS_ORDER = ("HH", "LH", "HL", "LL")
@@ -23,12 +23,14 @@ def equity_strata(values: pd.Series, field: str) -> pd.Series:
         return pd.cut(
             numeric,
             bins=[0, area_median * 0.6, area_median * 1.4, np.inf],
+            include_lowest=True,
         )
     if field == "ALE_index":
         # Active living environment is grouped using within-area tertiles.
         return pd.qcut(numeric, q=3, duplicates="drop")
     bins = {
         "pct_visible_minority": [0, 20, 50, 100],
+        "pct_age_0_14": [0, 10, 20, 100],
         "pct_age_65plus": [0, 10, 20, 100],
         "pct_LIM_AT": [0, 20, 35, 100],
         "pct_immigrant": [0, 30, 50, 100],
@@ -36,7 +38,53 @@ def equity_strata(values: pd.Series, field: str) -> pd.Series:
     }
     if field not in bins:
         raise ValueError(f"No equity stratum is configured for {field}")
-    return pd.cut(numeric, bins=bins[field])
+    return pd.cut(numeric, bins=bins[field], include_lowest=True)
+
+
+def kruskal_wallis_association(
+    values: pd.Series, classes: pd.Series
+) -> dict[str, float | int | str]:
+    """Compare a continuous indicator across divergence classes.
+
+    The eta-squared estimate follows ``(H - k + 1) / (n - k)`` and is bounded
+    at zero. This test supplies the asterisks in the continuous equity-profile
+    dot plot; chi-square remains available for categorized equity strata.
+    """
+    numeric = pd.to_numeric(values, errors="coerce")
+    valid = numeric.notna() & classes.isin(CLASS_ORDER)
+    numeric = numeric.loc[valid]
+    classes_valid = classes.loc[valid].astype("string")
+    groups = [
+        numeric.loc[classes_valid.eq(name)].to_numpy(dtype="float64")
+        for name in CLASS_ORDER
+        if classes_valid.eq(name).any()
+    ]
+    sample_size = int(len(numeric))
+    group_count = int(len(groups))
+    empty = {
+        "statistic": np.nan,
+        "p_value": np.nan,
+        "degrees_of_freedom": max(group_count - 1, 0),
+        "eta_squared": np.nan,
+        "n": sample_size,
+        "group_count": group_count,
+        "p_value_method": "not_tested",
+    }
+    if group_count < 2 or sample_size <= group_count or numeric.nunique() < 2:
+        return empty
+    statistic, p_value = kruskal(*groups)
+    eta_squared = max(
+        0.0, float((statistic - group_count + 1) / (sample_size - group_count))
+    )
+    return {
+        "statistic": float(statistic),
+        "p_value": float(p_value),
+        "degrees_of_freedom": group_count - 1,
+        "eta_squared": eta_squared,
+        "n": sample_size,
+        "group_count": group_count,
+        "p_value_method": "scipy_asymptotic",
+    }
 
 
 def _stable_seed(seed_key: str) -> int:

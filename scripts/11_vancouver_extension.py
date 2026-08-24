@@ -53,8 +53,9 @@ AMENITIES = {
     ),
 }
 MODEL_SOCIO = [
-    ("pct_visible_minority", "Visible minority (%)"),
+    ("pct_age_0_14", "Children aged 0-14 (%)"),
     ("pct_age_65plus", "Age 65+ (%)"),
+    ("pct_visible_minority", "Visible minority (%)"),
     ("pct_LIM_AT", "LIM-AT (%)"),
     ("pct_bachelor_plus", "Education (bachelor's+)"),
     ("ALE_index", "Active living environment"),

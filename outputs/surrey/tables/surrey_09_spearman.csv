@@ -1,6 +1,6 @@
-analysis_area,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
-Surrey,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,381,0.10765388170630162,0.03568282551707061,*
-Surrey,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,381,0.20472513944723178,5.681496047738637e-05,***
-Surrey,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",665,0.402918712297156,2.3925652221040683e-27,***
-Surrey,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",665,0.6917340864979405,8.34195023709787e-96,***
-Surrey,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",381,0.24295100904522626,1.596837655984111e-06,***
+analysis_area,experience_variant,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+Surrey,rating,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,381,0.10765388170630162,0.03568282551707061,*
+Surrey,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,381,0.20472513944723178,5.681496047738637e-05,***
+Surrey,rating,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",665,0.402918712297156,2.3925652221040683e-27,***
+Surrey,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",665,0.6917340864979405,8.34195023709787e-96,***
+Surrey,rating,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",381,0.24295100904522626,1.596837655984111e-06,***

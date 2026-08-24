@@ -1,6 +1,6 @@
-analysis_area,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
-New Westminster,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,74,0.098681235136701,0.4028847214443571,ns
-New Westminster,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,74,0.243219885529794,0.03678847925261806,*
-New Westminster,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",91,0.3259321557736837,0.0016172451190546015,**
-New Westminster,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",91,0.8105953714554045,2.1463364246930064e-22,***
-New Westminster,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",74,0.4129996604912781,0.0002552240919275153,***
+analysis_area,experience_variant,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+New Westminster,rating,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,74,0.098681235136701,0.4028847214443571,ns
+New Westminster,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,74,0.243219885529794,0.03678847925261806,*
+New Westminster,rating,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",91,0.3259321557736837,0.0016172451190546015,**
+New Westminster,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",91,0.8105953714554045,2.1463364246930064e-22,***
+New Westminster,rating,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",74,0.4129996604912781,0.0002552240919275153,***

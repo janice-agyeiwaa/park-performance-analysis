@@ -1,2 +1,2 @@
-analysis_area,experience_variant,descriptive_variables,spearman_tests,global_moran_tests,chi_square_tests,model_status,model_n
-Vancouver,sentiment,11,5,7,7,fitted,828
+analysis_area,experience_variant,descriptive_variables,spearman_tests,global_moran_tests,kruskal_wallis_tests,chi_square_tests,model_status,model_n
+Vancouver,sentiment,12,5,7,7,8,fitted,828

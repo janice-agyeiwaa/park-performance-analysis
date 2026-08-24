@@ -1,16 +1,19 @@
-analysis_area,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
-Burnaby,HH,Visible minority (%),0.6729347514327783,"[0.45, 1.02]",0.0591791873394018,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HH,Age 65+ (%),1.1584845807153668,"[0.78, 1.72]",0.4637919758103024,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HH,LIM-AT (%),1.0793000152751169,"[0.68, 1.71]",0.7462119267444925,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HH,Education (bachelor's+),1.8305829623909153,"[1.21, 2.78]",0.004593569581789558,**,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HH,Active living environment,0.8271834549500545,"[0.53, 1.29]",0.4052143051199394,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,LH,Visible minority (%),0.8730311917450371,"[0.60, 1.27]",0.4742897269784392,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,LH,Age 65+ (%),1.194656504189131,"[0.84, 1.70]",0.32576702711150585,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,LH,LIM-AT (%),0.9752305307804826,"[0.63, 1.50]",0.9097234335311472,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,LH,Education (bachelor's+),1.2575819294897304,"[0.87, 1.82]",0.227032765539525,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,LH,Active living environment,0.8995963337555204,"[0.59, 1.38]",0.6275400549191608,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HL,Visible minority (%),1.0757048511783436,"[0.67, 1.72]",0.7605289346117381,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HL,Age 65+ (%),1.3593534506263272,"[0.87, 2.12]",0.1775887746613779,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HL,LIM-AT (%),0.6479536931861914,"[0.34, 1.22]",0.17860384845129684,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HL,Education (bachelor's+),1.3466240228389383,"[0.83, 2.18]",0.2269215941395868,ns,LL — Low supply / low experience,230,0.03835083589909494
-Burnaby,HL,Active living environment,0.5934836538400708,"[0.31, 1.13]",0.11209479862516265,ns,LL — Low supply / low experience,230,0.03835083589909494
+analysis_area,experience_variant,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
+Burnaby,rating,HH,Children aged 0-14 (%),1.021440506310674,"[0.64, 1.64]",0.9297822059796375,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HH,Age 65+ (%),1.168589869037895,"[0.74, 1.84]",0.5024648127313087,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HH,Visible minority (%),0.6737893454495248,"[0.45, 1.02]",0.06015215672752583,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HH,LIM-AT (%),1.08904467810371,"[0.67, 1.76]",0.7269949452729945,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HH,Education (bachelor's+),1.8284724848852325,"[1.20, 2.78]",0.004702685978199912,**,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HH,Active living environment,0.8311018191223948,"[0.52, 1.32]",0.4321749917966501,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,Children aged 0-14 (%),0.9238881328361729,"[0.59, 1.43]",0.724509690883284,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,Age 65+ (%),1.1498203224358796,"[0.76, 1.74]",0.511367183234084,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,Visible minority (%),0.8703899158867315,"[0.60, 1.26]",0.4655168112167575,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,LIM-AT (%),0.9569900708963461,"[0.61, 1.49]",0.8468261926638208,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,Education (bachelor's+),1.2496564901959204,"[0.86, 1.82]",0.24356543526825658,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,LH,Active living environment,0.8821000231370716,"[0.57, 1.37]",0.5779056063697123,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,Children aged 0-14 (%),1.0189581080003594,"[0.58, 1.79]",0.9478453009619805,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,Age 65+ (%),1.3676315487527277,"[0.82, 2.29]",0.2357178906826337,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,Visible minority (%),1.0756336544825527,"[0.67, 1.72]",0.7606080922618393,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,LIM-AT (%),0.6521470782337643,"[0.34, 1.24]",0.19420039500083686,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,Education (bachelor's+),1.3440673221929997,"[0.83, 2.18]",0.23016169656972985,ns,LL — Low supply / low experience,230,0.03873850005365376
+Burnaby,rating,HL,Active living environment,0.59773936646028,"[0.31, 1.16]",0.12989691931636457,ns,LL — Low supply / low experience,230,0.03873850005365376

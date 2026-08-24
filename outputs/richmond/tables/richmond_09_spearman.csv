@@ -1,6 +1,6 @@
-analysis_area,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
-Richmond,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,74,0.14667740129144066,0.21238177908705602,ns
-Richmond,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,74,0.35364150755971774,0.0019956158197431298,**
-Richmond,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",258,0.24439880123121535,7.281772889232564e-05,***
-Richmond,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",258,0.5328415370871568,2.5218555879196026e-20,***
-Richmond,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",74,0.2607436000424337,0.024846458639777993,*
+analysis_area,experience_variant,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+Richmond,rating,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,74,0.14667740129144066,0.21238177908705602,ns
+Richmond,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,74,0.35364150755971774,0.0019956158197431298,**
+Richmond,rating,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",258,0.24439880123121535,7.281772889232564e-05,***
+Richmond,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",258,0.5328415370871568,2.5218555879196026e-20,***
+Richmond,rating,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",74,0.2607436000424337,0.024846458639777993,*

@@ -1,8 +1,8 @@
-analysis_area,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
-Surrey,park_access_pop_coverage,Population park-access coverage,665,4240,0,"Queen contiguity, row standardized",0.17479865695282784,-0.0015060240963855422,0.001,999,**
-Surrey,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",665,4240,0,"Queen contiguity, row standardized",0.20673256316868122,-0.0015060240963855422,0.001,999,**
-Surrey,experience_rating_mean,Google star rating,381,1604,1,"Queen contiguity, row standardized",0.445574185161029,-0.002631578947368421,0.001,999,**
-Surrey,divergence_HH,HH divergence membership,381,1604,1,"Queen contiguity, row standardized",0.2599386272577593,-0.002631578947368421,0.001,999,**
-Surrey,divergence_LH,LH divergence membership,381,1604,1,"Queen contiguity, row standardized",0.21614922702384698,-0.002631578947368421,0.001,999,**
-Surrey,divergence_HL,HL divergence membership,381,1604,1,"Queen contiguity, row standardized",0.24611460611879526,-0.002631578947368421,0.001,999,**
-Surrey,divergence_LL,LL divergence membership,381,1604,1,"Queen contiguity, row standardized",0.2738872480872606,-0.002631578947368421,0.001,999,**
+analysis_area,experience_variant,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+Surrey,rating,park_access_pop_coverage,Population park-access coverage,665,4240,0,"Queen contiguity, row standardized",0.17479865695282784,-0.0015060240963855422,0.001,999,**
+Surrey,rating,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",665,4240,0,"Queen contiguity, row standardized",0.20673256316868122,-0.0015060240963855422,0.001,999,**
+Surrey,rating,experience_rating_mean,Google star rating,381,1604,1,"Queen contiguity, row standardized",0.445574185161029,-0.002631578947368421,0.001,999,**
+Surrey,rating,divergence_HH,HH divergence membership,381,1604,1,"Queen contiguity, row standardized",0.2599386272577593,-0.002631578947368421,0.001,999,**
+Surrey,rating,divergence_LH,LH divergence membership,381,1604,1,"Queen contiguity, row standardized",0.21614922702384698,-0.002631578947368421,0.001,999,**
+Surrey,rating,divergence_HL,HL divergence membership,381,1604,1,"Queen contiguity, row standardized",0.24611460611879526,-0.002631578947368421,0.001,999,**
+Surrey,rating,divergence_LL,LL divergence membership,381,1604,1,"Queen contiguity, row standardized",0.2738872480872606,-0.002631578947368421,0.001,999,**

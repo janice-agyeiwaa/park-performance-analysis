@@ -12,7 +12,12 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from equity_methods import CLASS_ORDER, chi_square_association, equity_strata
+from equity_methods import (
+    CLASS_ORDER,
+    chi_square_association,
+    equity_strata,
+    kruskal_wallis_association,
+)
 
 from project_config import (
     ConfigError,
@@ -27,6 +32,7 @@ from project_config import (
 PROFILE_VARIABLES = {
     243: ("medhhinc", "Median household income", "C1_COUNT_TOTAL"),
     2008: ("pct_bachelor_plus", "Education (bachelor's+)", "C10_RATE_TOTAL"),
+    9: ("pct_age_0_14", "Children aged 0-14", "C10_RATE_TOTAL"),
     24: ("pct_age_65plus", "Age 65+", "C10_RATE_TOTAL"),
     345: ("pct_LIM_AT", "Low income (LIM-AT)", "C10_RATE_TOTAL"),
     1529: ("pct_immigrant", "Immigrant share", "C10_RATE_TOTAL"),
@@ -35,6 +41,7 @@ PROFILE_VARIABLES = {
 VARIABLES = [
     ("pct_bachelor_plus", "Education (bachelor's+)"),
     ("ALE_index", "Active living environment"),
+    ("pct_age_0_14", "Children aged 0-14"),
     ("pct_age_65plus", "Age 65+"),
     ("pct_LIM_AT", "Low income (LIM-AT)"),
     ("pct_immigrant", "Immigrant share"),
@@ -55,7 +62,7 @@ CLASS_LABELS = {
     "HL": "High supply / low experience",
     "LL": "Low supply / low experience",
 }
-SHARED_VERSION = "statcan_profile_income_rates_canale_exact_da_v3"
+SHARED_VERSION = "statcan_profile_income_rates_canale_exact_da_v4"
 
 
 def _significance_marker(p_value: float) -> str:
@@ -71,17 +78,21 @@ def _significance_marker(p_value: float) -> str:
     return ""
 
 
-def _profile_test(
+def _profile_tests(
     frame: pd.DataFrame, class_column: str, field: str, seed_key: str
-) -> dict[str, float | int | bool | str]:
-    """Test one indicator after defining its strata over all area DAs."""
-    strata = equity_strata(frame[field], field)
+) -> dict[str, dict[str, float | int | bool | str]]:
+    """Run continuous-profile and categorized-strata association tests."""
     classified = frame[class_column].isin(CLASS_ORDER)
-    return chi_square_association(
+    continuous = kruskal_wallis_association(
+        frame.loc[classified, field], frame.loc[classified, class_column]
+    )
+    strata = equity_strata(frame[field], field)
+    categorized = chi_square_association(
         strata.loc[classified],
         frame.loc[classified, class_column],
         seed_key=seed_key,
     )
+    return {"continuous": continuous, "strata": categorized}
 
 
 def experience_variants(config: dict[str, Any]) -> dict[str, str]:
@@ -254,7 +265,7 @@ def _extract_profile(config: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, st
     ]
     pieces: list[pd.DataFrame] = []
     processed_rows = 0
-    print("Scanning the Census Profile once for median income and five DA rates...")
+    print("Scanning the Census Profile once for median income and six DA rates...")
     reader = pd.read_csv(
         profile_path,
         usecols=usecols,
@@ -428,12 +439,14 @@ def build_equity_frames(
         for field, label in VARIABLES:
             mean, standard_deviation = standardization[field]
             z_column = f"{field}{z_suffix}"
-            test = _profile_test(
+            tests = _profile_tests(
                 merged,
                 class_column,
                 field,
                 seed_key=f"{slug}|{variant}|{field}",
             )
+            profile_test = tests["continuous"]
+            strata_test = tests["strata"]
             high_experience = pd.to_numeric(
                 merged.loc[
                     classified & merged[class_column].isin(["HH", "LH"]), z_column
@@ -470,26 +483,36 @@ def build_equity_frames(
                         "standardization_mean": mean,
                         "standardization_sd": standard_deviation,
                         "standardization_scope": "classified DAs in analysis area",
-                        "profile_test": "Chi-square association of equity strata and divergence quadrant",
-                        "profile_test_statistic": test["statistic"],
-                        "profile_test_p_value": test["p_value"],
-                        "profile_test_cramers_v": test["cramers_v"],
-                        "profile_test_n": test["n"],
-                        "profile_test_p_method": test["p_value_method"],
-                        "profile_test_minimum_expected_count": test[
+                        "profile_test": "Kruskal-Wallis comparison of continuous indicator across divergence quadrants",
+                        "profile_test_statistic": profile_test["statistic"],
+                        "profile_test_p_value": profile_test["p_value"],
+                        "profile_test_eta_squared": profile_test["eta_squared"],
+                        "profile_test_n": profile_test["n"],
+                        "profile_test_group_count": profile_test["group_count"],
+                        "profile_test_p_method": profile_test["p_value_method"],
+                        "significance_marker": _significance_marker(
+                            float(profile_test["p_value"])
+                        ),
+                        "strata_test": "Chi-square association of equity strata and divergence quadrant",
+                        "strata_test_statistic": strata_test["statistic"],
+                        "strata_test_p_value": strata_test["p_value"],
+                        "strata_test_cramers_v": strata_test["cramers_v"],
+                        "strata_test_n": strata_test["n"],
+                        "strata_test_p_method": strata_test["p_value_method"],
+                        "strata_test_minimum_expected_count": strata_test[
                             "minimum_expected_count"
                         ],
-                        "profile_test_expected_cells_ge_5_share": test[
+                        "strata_test_expected_cells_ge_5_share": strata_test[
                             "expected_cells_ge_5_share"
                         ],
-                        "profile_test_expected_count_assumptions_met": test[
+                        "strata_test_expected_count_assumptions_met": strata_test[
                             "expected_count_assumptions_met"
                         ],
-                        "profile_test_monte_carlo_iterations": test[
+                        "strata_test_monte_carlo_iterations": strata_test[
                             "monte_carlo_iterations"
                         ],
-                        "significance_marker": _significance_marker(
-                            float(test["p_value"])
+                        "strata_significance_marker": _significance_marker(
+                            float(strata_test["p_value"])
                         ),
                         "experience_mean_difference": experience_mean_difference,
                     }
@@ -678,7 +701,7 @@ def main(area: str, force: bool = False) -> int:
     slug = config["analysis_area"]["slug"]
     print(f"\nStage 08: equity data ({slug})")
     print(
-        "Indicators: median household income, five published Census Profile rates, "
+        "Indicators: median household income, six published Census Profile rates, "
         "and the 2021 Can-ALE index."
     )
     shared, shared_status = load_shared(config)
@@ -704,7 +727,7 @@ def main(area: str, force: bool = False) -> int:
     print(f"Validated DAs: {metrics['da_count']:,}")
     print(f"Classified DAs: {metrics['classified_da_count']:,}")
     print(
-        "Complete on all seven indicators: "
+        f"Complete on all {len(EQUITY_VARIABLES)} indicators: "
         f"{metrics['matched_all_da_count']:,}/{metrics['da_count']:,} DAs"
     )
     print(f"Coverage summary: {summary_path}")

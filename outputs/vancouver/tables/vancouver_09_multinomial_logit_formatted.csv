@@ -1,16 +1,19 @@
 analysis_area,experience_variant,outcome_vs_LL,predictor_label,odds_ratio,confidence_interval_95,p_value,significance,reference_category,model_n,mcfadden_r2
-Vancouver,rating,HH,Visible minority (%),1.0025386256493207,"[0.78, 1.29]",0.9842414199739898,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HH,Age 65+ (%),2.310448029539634,"[1.78, 3.01]",4.535109130408226e-10,***,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HH,LIM-AT (%),0.7494233432252688,"[0.60, 0.93]",0.009520986963066348,**,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HH,Education (bachelor's+),1.4653206394988436,"[1.13, 1.90]",0.0035973798333995078,**,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HH,Active living environment,1.0683799522024953,"[0.83, 1.37]",0.5990759919093457,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,LH,Visible minority (%),1.2538708616712289,"[0.99, 1.58]",0.05661839235705993,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,LH,Age 65+ (%),1.6209324490033594,"[1.25, 2.09]",0.0002214449788576145,***,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,LH,LIM-AT (%),0.8076471839596364,"[0.66, 0.99]",0.0410717791706959,*,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,LH,Education (bachelor's+),1.6233610397958007,"[1.28, 2.07]",7.986146991291163e-05,***,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,LH,Active living environment,1.1595315031809967,"[0.93, 1.45]",0.19020313820485513,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HL,Visible minority (%),0.9544364123610097,"[0.69, 1.32]",0.7788380740805083,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HL,Age 65+ (%),1.1821011355526558,"[0.83, 1.68]",0.3540172277018587,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HL,LIM-AT (%),0.9984982030657543,"[0.79, 1.27]",0.9900853294854244,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HL,Education (bachelor's+),0.9112408645449197,"[0.65, 1.27]",0.585790036089836,ns,LL — Low supply / low experience,835,0.0410156155458945
-Vancouver,rating,HL,Active living environment,0.9677601210485213,"[0.69, 1.35]",0.8475116040501213,ns,LL — Low supply / low experience,835,0.0410156155458945
+Vancouver,rating,HH,Children aged 0-14 (%),1.0558854239735902,"[0.82, 1.36]",0.6733574189586922,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HH,Age 65+ (%),2.3242554579504073,"[1.78, 3.03]",4.827046516661665e-10,***,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HH,Visible minority (%),1.0000329647789796,"[0.78, 1.29]",0.9997957346011029,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HH,LIM-AT (%),0.7546321677401884,"[0.60, 0.94]",0.013697655690645355,*,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HH,Education (bachelor's+),1.4621810639786426,"[1.13, 1.89]",0.003923145126111181,**,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HH,Active living environment,1.1041861844653733,"[0.83, 1.47]",0.4922852264740486,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,Children aged 0-14 (%),1.2018693442448212,"[0.95, 1.52]",0.1203650414422712,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,Age 65+ (%),1.6656375381606157,"[1.29, 2.16]",0.00010978929405371351,***,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,Visible minority (%),1.2358576058332693,"[0.98, 1.56]",0.0751883062548985,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,LIM-AT (%),0.8380521938150751,"[0.68, 1.03]",0.09345506836522748,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,Education (bachelor's+),1.6020241683474505,"[1.26, 2.04]",0.00012465278586999074,***,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,LH,Active living environment,1.2800669925709653,"[0.99, 1.65]",0.059241669790703826,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,Children aged 0-14 (%),1.0297315203804496,"[0.75, 1.41]",0.855142861084576,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,Age 65+ (%),1.1871058481683654,"[0.83, 1.70]",0.3486382066493201,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,Visible minority (%),0.9519060425131792,"[0.69, 1.32]",0.7668597808957394,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,LIM-AT (%),1.0020530245626607,"[0.79, 1.27]",0.9866266247111015,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,Education (bachelor's+),0.9108073276068437,"[0.65, 1.27]",0.5848294331299928,ns,LL — Low supply / low experience,835,0.04239251878604833
+Vancouver,rating,HL,Active living environment,0.9834719906546298,"[0.67, 1.44]",0.9319437593689001,ns,LL — Low supply / low experience,835,0.04239251878604833
