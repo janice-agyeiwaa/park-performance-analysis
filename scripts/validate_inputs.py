@@ -70,6 +70,12 @@ def _input_specs(config: dict[str, Any]) -> dict[str, set[str]]:
             config["parks_source"]["name_field"],
             config["parks_source"]["city_field"],
         },
+        "regional_parks_source": {
+            config["regional_parks_source"]["name_field"],
+        },
+        "vancouver_parks_supplement": {
+            config["vancouver_parks_supplement"]["name_field"],
+        },
         "parks": {
             fields["park_id"],
             fields["park_name"],

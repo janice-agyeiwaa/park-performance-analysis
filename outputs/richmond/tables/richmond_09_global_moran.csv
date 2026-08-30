@@ -1,8 +1,0 @@
-analysis_area,experience_variant,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
-Richmond,rating,park_access_pop_coverage,Population park-access coverage,258,1618,1,"Queen contiguity, row standardized",0.13177887349565554,-0.0038910505836575876,0.002,999,**
-Richmond,rating,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",258,1618,1,"Queen contiguity, row standardized",0.04025027743804808,-0.0038910505836575876,0.08,999,ns
-Richmond,rating,experience_rating_mean,Google star rating,74,218,5,"Queen contiguity, row standardized",0.6279840493085609,-0.0136986301369863,0.001,999,**
-Richmond,rating,divergence_HH,HH divergence membership,74,218,5,"Queen contiguity, row standardized",0.20387888198757764,-0.0136986301369863,0.039,999,*
-Richmond,rating,divergence_LH,LH divergence membership,74,218,5,"Queen contiguity, row standardized",0.007546217062975686,-0.0136986301369863,0.845,999,ns
-Richmond,rating,divergence_HL,HL divergence membership,74,218,5,"Queen contiguity, row standardized",0.0715302359061125,-0.0136986301369863,0.412,999,ns
-Richmond,rating,divergence_LL,LL divergence membership,74,218,5,"Queen contiguity, row standardized",0.2684236797444345,-0.0136986301369863,0.009,999,**

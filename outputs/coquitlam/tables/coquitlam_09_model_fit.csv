@@ -1,2 +1,0 @@
-analysis_area,experience_variant,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status,log_likelihood,null_log_likelihood,likelihood_ratio_p_value,mcfadden_r2,cox_snell_r2,nagelkerke_r2
-Coquitlam,rating,Multinomial logit; reference = LL,124,24,39,23,38,100,20,True,fitted,-155.65483617883132,-168.21807698540067,0.12147169120838242,0.07468424934889539,0.1834220610805546,0.19645163204115942

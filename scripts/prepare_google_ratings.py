@@ -517,6 +517,8 @@ def _select_matches(
             "place_type_class",
             "match_score_revised",
             "score_margin",
+            "retrieved_at_utc",
+            "candidate_source",
         ]
         for column in copy_columns:
             row[column] = np.nan if selected is None else selected.get(column, np.nan)
@@ -531,6 +533,28 @@ def _select_matches(
     selected["google_review_count"] = pd.to_numeric(
         selected["google_review_count"], errors="coerce"
     )
+
+    # A Place ID is one Google entity even when several municipal/regional
+    # park components select it. Normalize dynamic rating fields to the most
+    # recently retrieved observation so review-count growth between API runs
+    # cannot create contradictory entity records downstream.
+    selected["_retrieved_at"] = pd.to_datetime(
+        selected["retrieved_at_utc"], errors="coerce", utc=True
+    )
+    canonical = (
+        selected.loc[selected["PlaceID"].notna()]
+        .sort_values(
+            ["PlaceID", "_retrieved_at", "park_id"],
+            na_position="first",
+        )
+        .drop_duplicates("PlaceID", keep="last")
+        .set_index("PlaceID")
+    )
+    for column in ["google_rating", "google_review_count"]:
+        selected.loc[selected["PlaceID"].notna(), column] = selected.loc[
+            selected["PlaceID"].notna(), "PlaceID"
+        ].map(canonical[column])
+    selected = selected.drop(columns="_retrieved_at")
     selected["duplicate_selected_placeid_count"] = (
         selected["PlaceID"].map(selected.loc[selected["PlaceID"].notna(), "PlaceID"].value_counts())
     ).astype("Int64")
@@ -863,14 +887,14 @@ def _fetch_candidates(
 
     planned_wgs = planned.to_crs("EPSG:4326")
     representatives = planned_wgs.geometry.representative_point()
-    completed = 0
-    for index, park in planned_wgs.iterrows():
+    successful = 0
+    for request_number, (index, park) in enumerate(planned_wgs.iterrows(), start=1):
         latitude = float(representatives.loc[index].y)
         longitude = float(representatives.loc[index].x)
         query = _search_query(park["park_name"], park["municipality"])
         retrieved_at = datetime.now(timezone.utc).isoformat()
         print(
-            f"API {completed + 1:,}/{len(planned):,}: "
+            f"API {request_number:,}/{len(planned):,}: "
             f"{park['municipality']} — {park['park_name']}"
         )
         try:
@@ -939,10 +963,16 @@ def _fetch_candidates(
         api_log = api_log.drop_duplicates("park_id", keep="last")
         _atomic_csv(refresh, paths["refresh_candidates"])
         _atomic_csv(api_log, paths["api_log"])
-        completed += 1
+        if status == 200:
+            successful += 1
+        elif "API_KEY_INVALID" in error or "API key not valid" in error:
+            raise ValueError(
+                "Google rejected GOOGLE_MAPS_API_KEY as invalid. "
+                "Copy the active key again and retry; the key is never stored by the workflow."
+            )
         if sleep_seconds > 0:
             time.sleep(sleep_seconds)
-    return completed
+    return successful
 
 
 def run(area: str, candidate_source: str = "combined") -> dict[str, Any]:
@@ -1145,7 +1175,7 @@ def main() -> int:
                 args.force_api,
                 args.sleep,
             )
-            print(f"Completed API requests: {completed:,}")
+            print(f"Successful API requests: {completed:,}")
             if completed:
                 refreshed = run(args.area, args.candidate_source)
                 print(f"Rating-eligible parks after refresh: {refreshed['rating_eligible']:,}")

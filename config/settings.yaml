@@ -36,6 +36,8 @@ paths:
   da_boundaries: "raw/census/lda_000b21a_e/lda_000b21a_e.shp"
   db_boundaries: "raw/census/ldb_000b21a_e/ldb_000b21a_e.shp"
   parks_source: "raw/parks/all parks in Metro Vancouver (2022)/merged.shp"
+  regional_parks_source: "raw/parks/Metro Vancouver Regional Parks/RegionalParksBoundaries_OpenData.shp"
+  vancouver_parks_supplement: "raw/parks/Vancouver/parks-polygon-representation/parks-polygon-representation.shp"
   parks: "processed/parks/metro_parks_cleaned.gpkg"
   entrances: "processed/parks/metro_park_entrances.gpkg"
   google_ratings: "raw/google/metro_google_ratings.csv"
@@ -55,6 +57,20 @@ overrides:
 parks_source:
   name_field: "Park_Name"
   city_field: "Municipali"
+  csd_municipality_names:
+    "5915001": "City of Langley"
+    "5915002": "Township of Langley"
+    "5915004": "Surrey"
+    "5915007": "White Rock"
+    "5915011": "Delta"
+    "5915015": "Richmond"
+    "5915020": "Electoral Area A / UBC"
+    "5915022": "Vancouver"
+    "5915025": "Burnaby"
+    "5915029": "New Westminster"
+    "5915034": "Coquitlam"
+    "5915039": "Port Coquitlam"
+    "5915043": "Port Moody"
   # This broader context matches the shared pedestrian network. Later stages
   # select the six study municipalities from these prepared park artifacts.
   municipalities:
@@ -70,6 +86,21 @@ parks_source:
     - "White Rock"
     - "City of Langley"
     - "Township of Langley"
+
+regional_parks_source:
+  name_field: "parkname"
+  municipality_label: "Metro Vancouver Regional Parks"
+
+# The 2022 merged layer predates Rainbow Park and collapses named street-end
+# parks into one generic multipart record. Retain only the three features that
+# are part of Keun's reviewed Vancouver sentiment inventory.
+vancouver_parks_supplement:
+  name_field: "PARK_NAME"
+  municipality_label: "Vancouver"
+  include_names:
+    - "sθәqәlxenәm ts'exwts'áxwi7 (Rainbow)"
+    - "Street End - Wall St @ Nanaimo"
+    - "Street End - Wall St @ Penticton"
 
 fields:
   park_id: "park_id"

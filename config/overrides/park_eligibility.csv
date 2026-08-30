@@ -120,6 +120,8 @@ Vancouver,Lilian To,include,manual override: official Vancouver park
 Vancouver,Slidey Slides,include,manual override: official Vancouver park/play space
 Vancouver,Spanish Banks Extension,include,manual override: official beach/park area
 Vancouver,{no name}/Street Ends,exclude,"manual override: unnamed street-end parcel, not regular park experience"
+Vancouver,sθәqәlxenәm ts'exwts'áxwi7 (Rainbow),include,official Vancouver park and reviewed sentiment park
+Vancouver,Street End - Wall St @ Penticton,include,official named Vancouver street-end park in reviewed sentiment inventory
 Burnaby,Brunette River Conservation Area,include,manual override: official conservation/open space
 Burnaby,Burnaby 200 Conservation Area,include,manual override: official conservation/open space
 Burnaby,Burnaby Lk Sports Complex - East,include,manual override: public outdoor recreation complex
@@ -133,6 +135,7 @@ Burnaby,Marshland Avenue Bog Forest,include,manual override: public natural open
 Burnaby,Riverway Sports Complex,include,manual override: public outdoor recreation complex
 Burnaby,Sample's Pathway,include,manual override: public pathway/open space
 Burnaby,Still Creek Conservation Area,include,manual override: official conservation/open space
+Burnaby,Suncrest School Park,include,official Burnaby park retained in Keun's reviewed Vancouver-context inventory
 Burnaby,Burnaby Mountain Golf Course,exclude,"manual override: golf course, specialized paid recreation not regular park experience"
 Burnaby,Riverway Golf Course,exclude,"manual override: golf course, specialized paid recreation not regular park experience"
 Burnaby,Lochdale Community Hall,exclude,manual override: community hall / facility grounds

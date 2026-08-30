@@ -516,7 +516,9 @@ def build_transferability_summary() -> pd.DataFrame:
         rows.append(
             {
                 "City": city_name,
-                "DAs classified (%)": round(classified_n / populated_n * 100, 1),
+                "DAs classified (n; %)": (
+                    f"{classified_n} ({classified_n / populated_n * 100:.1f}%)"
+                ),
                 "High supply (%)": round(
                     (counts["HH"] + counts["HL"]) / classified_n * 100, 1
                 ),

@@ -49,6 +49,7 @@ The default paths below are relative to the configured data root.
 | 2021 Can-ALE | `raw/census/CanALE_2021.csv` | Active living environment indicator |
 | Municipal park polygons | `raw/parks/all parks in Metro Vancouver (2022)/merged.shp` | Park inventory |
 | Validated Google ratings | `processed/google/metro_google_ratings_validated.csv` | Park ratings and review counts |
+| Vancouver park sentiment | `raw/google/08c-park-metrics.csv` | Primary park-level sentiment branch |
 
 Run an input check before beginning:
 
@@ -175,7 +176,7 @@ GeoPackage.
 |---|---|
 | `park_eligibility.csv` | Include or exclude an ambiguous park record |
 | `park_small_exceptions.csv` | Retain a justified park below 0.1 ha |
-| `park_entities.csv` | Group municipal records belonging to one physical park |
+| `park_entities.csv` | Group municipal or regional records belonging to one physical park |
 | `park_entrances.csv` | Add, replace, or remove an entrance |
 | `google_matches.csv` | Accept or reject a Google candidate |
 | `google_place_ids.csv` | Select a specific Google Place ID |
@@ -218,10 +219,11 @@ palette and one legend, and omit the individual-map 2x2 count matrix.
 
 The shared transferability workflow uses ratings for all six cities. The
 Vancouver primary-analysis branch adds review text and sentiment to the same
-spatial core. Vancouver uses a Place ID-level sentiment table containing `PlaceID`,
-`MeanSentiment`, and `has_valid_sentiment`. Save it at
-`raw/sentiment/vancouver_park_sentiment.csv`. The Vancouver configuration uses
-`has_valid_sentiment` to retain Place IDs supported by at least 10 text reviews.
+spatial core. Its primary input is Keun's park-level `08c-park-metrics.csv`,
+containing `park_id`, `park_name`, `MeanSentiment`, `TotalReviews`, and
+`has_valid_sentiment`. Stage 06 maps these records to the rebuilt inventory by
+source and park name. The Place ID-level sentiment table remains an input to
+Stage 11 validation and perceived-amenity analyses.
 
 The sentiment result is generated alongside Vancouver's rating result. The two
 scores are not combined, and the rest of the cities remain rating-based. If the local
@@ -237,7 +239,7 @@ Vancouver facilities and washroom tables configured in
 python scripts/run_pipeline.py --area vancouver --stages 11 --force
 ```
 
-Stage 11 reports sentiment-versus-rating agreement at review, Google Place ID,
+Stage 11 reports sentiment-versus-rating agreement at review, park,
 and DA levels; the six-panel pairwise supply-and-experience figure;
 review-weighted sentiment sensitivity; review-derived amenity profiles and
 official-inventory agreement; and the amenity-adjusted

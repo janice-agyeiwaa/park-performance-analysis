@@ -1,8 +1,8 @@
 analysis_area,experience_variant,variable,variable_label,test,n,group_count,h_statistic,degrees_of_freedom,p_value,p_value_method,eta_squared,significance
-Vancouver,sentiment,pct_bachelor_plus,Education (bachelor's+),Kruskal-Wallis comparison across divergence quadrants,835,4,14.59967945539239,3,0.00219276824653875,scipy_asymptotic,0.01395869970564668,**
-Vancouver,sentiment,ALE_index,Active living environment,Kruskal-Wallis comparison across divergence quadrants,836,4,3.819633578128105,3,0.28161066098871035,scipy_asymptotic,0.0009851365121732031,ns
-Vancouver,sentiment,pct_age_0_14,Children aged 0-14,Kruskal-Wallis comparison across divergence quadrants,836,4,8.585841269353553,3,0.03533557928889136,scipy_asymptotic,0.0067137515256653285,*
-Vancouver,sentiment,pct_age_65plus,Age 65+,Kruskal-Wallis comparison across divergence quadrants,836,4,20.656366356891873,3,0.0001240706692795684,scipy_asymptotic,0.02122159417895658,***
-Vancouver,sentiment,pct_LIM_AT,Low income (LIM-AT),Kruskal-Wallis comparison across divergence quadrants,828,4,0.6725104235079952,3,0.8796499254805412,scipy_asymptotic,0.0,ns
-Vancouver,sentiment,pct_immigrant,Immigrant share,Kruskal-Wallis comparison across divergence quadrants,835,4,6.271626383798603,3,0.09911744061799929,scipy_asymptotic,0.003936975191093385,ns
-Vancouver,sentiment,pct_visible_minority,Visible minority,Kruskal-Wallis comparison across divergence quadrants,835,4,25.38073747864862,3,1.2853855812425218e-05,scipy_asymptotic,0.026932295401502552,***
+Vancouver,sentiment,pct_bachelor_plus,Education (bachelor's+),Kruskal-Wallis comparison across divergence quadrants,851,4,33.118620916526964,3,3.0403543570149916e-07,scipy_asymptotic,0.03555917463580515,***
+Vancouver,sentiment,ALE_index,Active living environment,Kruskal-Wallis comparison across divergence quadrants,852,4,6.46739412091847,3,0.0909573067606673,scipy_asymptotic,0.00408890816146046,ns
+Vancouver,sentiment,pct_age_0_14,Children aged 0-14,Kruskal-Wallis comparison across divergence quadrants,852,4,8.695562022994663,3,0.033624737083061795,scipy_asymptotic,0.006716464649757857,*
+Vancouver,sentiment,pct_age_65plus,Age 65+,Kruskal-Wallis comparison across divergence quadrants,852,4,20.688835680404697,3,0.00012216043387598701,scipy_asymptotic,0.020859476038213087,***
+Vancouver,sentiment,pct_LIM_AT,Low income (LIM-AT),Kruskal-Wallis comparison across divergence quadrants,844,4,0.8006366015349184,3,0.849314760637029,scipy_asymptotic,0.0,ns
+Vancouver,sentiment,pct_immigrant,Immigrant share,Kruskal-Wallis comparison across divergence quadrants,851,4,15.171240592032543,3,0.0016760079403361598,scipy_asymptotic,0.014369823603344207,**
+Vancouver,sentiment,pct_visible_minority,Visible minority,Kruskal-Wallis comparison across divergence quadrants,851,4,41.59660594262794,3,4.886170075608187e-09,scipy_asymptotic,0.04556860205741197,***

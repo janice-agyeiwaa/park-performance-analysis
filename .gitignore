@@ -30,21 +30,45 @@ data/processed/*
 # Generated analysis outputs
 outputs/*
 !outputs/.gitkeep
+!outputs/README.md
 
-# Keep the publication-ready Vancouver sentiment extension with the repository.
+# Keep only manuscript-facing Vancouver sentiment outputs and their supporting
+# final tables. Other generated diagnostics remain local and reproducible.
 !outputs/vancouver/
 outputs/vancouver/*
 !outputs/vancouver/figures/
 outputs/vancouver/figures/*
-!outputs/vancouver/figures/*_sentiment.png
+!outputs/vancouver/figures/vancouver_supply_experience_relationships_sentiment.png
+!outputs/vancouver/figures/vancouver_equity_profiles_sentiment.png
+!outputs/vancouver/figures/vancouver_amenity_profiles_sentiment.png
 !outputs/vancouver/figures/vancouver_sentiment_rating_validation.png
+!outputs/vancouver/figures/vancouver_pairwise_relationships_sentiment.png
+!outputs/vancouver/figures/vancouver_amenity_heatmap_sentiment.png
 !outputs/vancouver/maps/
 outputs/vancouver/maps/*
-!outputs/vancouver/maps/*_sentiment.png
+!outputs/vancouver/maps/vancouver_da_divergence_sentiment.png
 !outputs/vancouver/tables/
 outputs/vancouver/tables/*
-!outputs/vancouver/tables/*_sentiment.csv
-!outputs/vancouver/tables/vancouver_11_*.csv
+!outputs/vancouver/tables/vancouver_08_equity_profiles_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_descriptive_statistics_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_equity_kruskal_wallis_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_global_moran_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_model_fit_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_multinomial_logit_formatted_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_spearman_sentiment.csv
+!outputs/vancouver/tables/vancouver_09_vif_sentiment.csv
+!outputs/vancouver/tables/vancouver_11_amenity_chi_square.csv
+!outputs/vancouver/tables/vancouver_11_amenity_correlations.csv
+!outputs/vancouver/tables/vancouver_11_amenity_model_fit.csv
+!outputs/vancouver/tables/vancouver_11_amenity_model_vif.csv
+!outputs/vancouver/tables/vancouver_11_amenity_multinomial_logit_formatted.csv
+!outputs/vancouver/tables/vancouver_11_amenity_prevalence.csv
+!outputs/vancouver/tables/vancouver_11_amenity_validation.csv
+!outputs/vancouver/tables/vancouver_11_sentiment_classification_agreement.csv
+!outputs/vancouver/tables/vancouver_11_sentiment_linkage_audit.csv
+!outputs/vancouver/tables/vancouver_11_sentiment_rating_validation.csv
+!outputs/vancouver/tables/vancouver_11_sentiment_weighting_sensitivity.csv
+!outputs/vancouver/tables/vancouver_11_vancouver_extension_summary.csv
 
 # Keep the paper-ready six-city transferability outputs.
 !outputs/metro/

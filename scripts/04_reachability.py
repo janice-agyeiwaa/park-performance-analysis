@@ -288,6 +288,13 @@ def validate_reachability(
     ):
         raise ValueError("DA population coverage is inconsistent")
 
+    municipality_lookup = config["parks_source"]["csd_municipality_names"]
+    analysis_municipalities = {
+        municipality_lookup[str(code)]
+        for code in config["analysis_area"]["analysis_csd_codes"]
+    }
+    external_inventory = ~pairs["park_municipality"].isin(analysis_municipalities)
+
     return {
         "db_count": len(db_summary),
         "da_count": len(da_summary),
@@ -307,6 +314,19 @@ def validate_reachability(
         "network_distance_m": threshold,
         "distance_rule": "network distance only; point snap distance retained as QA",
         "all_reachable_parks_retained": True,
+        "reachable_pairs_to_non_analysis_inventory": int(external_inventory.sum()),
+        "reachable_non_analysis_inventory_parks": int(
+            pairs.loc[external_inventory, "park_id"].nunique()
+        ),
+        "dbs_reaching_non_analysis_inventory": int(
+            pairs.loc[external_inventory, db_id].nunique()
+        ),
+        "das_reaching_non_analysis_inventory": int(
+            pairs.loc[external_inventory, da_id].nunique()
+        ),
+        "analysis_inventory_municipalities": " | ".join(
+            sorted(analysis_municipalities)
+        ),
         "crs": expected_crs,
     }
 

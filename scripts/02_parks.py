@@ -285,12 +285,6 @@ def _prepare_park_inventory(
         (dissolved["area_ha_calc"] < minimum_area)
         & dissolved["_park_key"].isin(exceptions["_park_key"])
     ].copy()
-    missing_exception_keys = set(exceptions["_park_key"]) - set(small["_park_key"])
-    if missing_exception_keys:
-        names = exceptions[exceptions["_park_key"].isin(missing_exception_keys)][
-            ["municipality", "park_name"]
-        ].to_dict("records")
-        raise ValueError(f"Small-park exceptions do not match sub-threshold parks: {names}")
     small = small.sort_values(["municipality", "park_name"]).reset_index(drop=True)
     small["park_id"] = [
         f"park_{len(base) + index + 1:05d}" for index in range(len(small))
@@ -301,6 +295,100 @@ def _prepare_park_inventory(
         geometry="geometry",
         crs=expected_crs,
     )
+
+    # Append the separately maintained Metro Vancouver Regional Parks layer
+    # after assigning IDs to municipal records. This preserves all existing
+    # municipal park IDs and therefore their reviewed Google matches.
+    regional_path = data_path(config, "regional_parks_source")
+    regional = gpd.read_file(regional_path)
+    if regional.crs is None:
+        raise ValueError("Raw regional park polygons have no CRS")
+    regional_raw_count = len(regional)
+    regional = _fix_geometries(regional.to_crs(expected_crs))
+    regional_settings = config["regional_parks_source"]
+    regional_name_field = regional_settings["name_field"]
+    if regional_name_field not in regional.columns:
+        raise ValueError(
+            f"Raw regional parks are missing field: {regional_name_field}"
+        )
+    regional[regional_name_field] = (
+        regional[regional_name_field].astype("string").str.strip()
+    )
+    regional = regional[
+        regional[regional_name_field].notna()
+        & regional[regional_name_field].ne("")
+    ].copy()
+    regional["municipality"] = regional_settings["municipality_label"]
+    regional["park_name"] = regional[regional_name_field]
+    regional = regional.dissolve(
+        by=["municipality", "park_name"], as_index=False, aggfunc="first"
+    )
+    regional = _fix_geometries(regional)
+    regional["area_ha_calc"] = regional.geometry.area / 10_000
+    regional["park_key"] = (
+        regional["municipality"].map(_make_slug)
+        + "__"
+        + regional["park_name"].map(_make_slug)
+    )
+    regional = regional[
+        regional["area_ha_calc"] >= minimum_area
+    ].sort_values("park_name").reset_index(drop=True)
+    regional["park_id"] = [
+        f"park_{len(base) + len(small) + index + 1:05d}"
+        for index in range(len(regional))
+    ]
+
+    # Add only reviewed Vancouver features that are absent or generically
+    # represented in the older Metro merged layer. Appending them after all
+    # established IDs keeps existing Google-match overrides stable.
+    supplement_path = data_path(config, "vancouver_parks_supplement")
+    supplement = gpd.read_file(supplement_path)
+    if supplement.crs is None:
+        raise ValueError("Raw Vancouver supplemental park polygons have no CRS")
+    supplement_raw_count = len(supplement)
+    supplement = _fix_geometries(supplement.to_crs(expected_crs))
+    supplement_settings = config["vancouver_parks_supplement"]
+    supplement_name_field = supplement_settings["name_field"]
+    if supplement_name_field not in supplement.columns:
+        raise ValueError(
+            "Raw Vancouver supplemental parks are missing field: "
+            f"{supplement_name_field}"
+        )
+    include_names = set(supplement_settings["include_names"])
+    supplement[supplement_name_field] = (
+        supplement[supplement_name_field].astype("string").str.strip()
+    )
+    supplement = supplement[
+        supplement[supplement_name_field].isin(include_names)
+    ].copy()
+    missing_supplement_names = include_names - set(supplement[supplement_name_field])
+    if missing_supplement_names:
+        raise ValueError(
+            "Configured Vancouver supplemental parks were not found: "
+            f"{sorted(missing_supplement_names)}"
+        )
+    supplement["municipality"] = supplement_settings["municipality_label"]
+    supplement["park_name"] = supplement[supplement_name_field]
+    supplement = supplement.dissolve(
+        by=["municipality", "park_name"], as_index=False, aggfunc="first"
+    )
+    supplement = _fix_geometries(supplement)
+    supplement["area_ha_calc"] = supplement.geometry.area / 10_000
+    supplement["park_key"] = (
+        supplement["municipality"].map(_make_slug)
+        + "__"
+        + supplement["park_name"].map(_make_slug)
+    )
+    supplement["_park_key"] = _park_keys(supplement)
+    supplement = supplement[
+        (supplement["area_ha_calc"] >= minimum_area)
+        | supplement["_park_key"].isin(exceptions["_park_key"])
+    ].sort_values("park_name").reset_index(drop=True)
+    supplement["park_id"] = [
+        f"park_{len(base) + len(small) + len(regional) + index + 1:05d}"
+        for index in range(len(supplement))
+    ]
+
     boundary_root = Path(config["runtime"]["data_root"])
     boundary_path = (
         boundary_root
@@ -311,11 +399,43 @@ def _prepare_park_inventory(
     )
     boundary = gpd.read_file(boundary_path, layer="network_boundary").to_crs(expected_crs)
     boundary_geometry = boundary.geometry.union_all()
+    regional_outside = regional[~regional.geometry.intersects(boundary_geometry)].copy()
+    regional = regional[regional.geometry.intersects(boundary_geometry)].copy()
+    regional = regional[
+        ["park_id", "park_key", "municipality", "park_name", "area_ha_calc", "geometry"]
+    ]
+    supplement_outside = supplement[
+        ~supplement.geometry.intersects(boundary_geometry)
+    ].copy()
+    supplement = supplement[
+        supplement.geometry.intersects(boundary_geometry)
+    ].copy()
+    supplement = supplement[
+        ["park_id", "park_key", "municipality", "park_name", "area_ha_calc", "geometry"]
+    ]
+    inventory = gpd.GeoDataFrame(
+        pd.concat([inventory, regional, supplement], ignore_index=True),
+        geometry="geometry",
+        crs=expected_crs,
+    )
     outside = inventory[~inventory.geometry.intersects(boundary_geometry)].copy()
     inventory = inventory[inventory.geometry.intersects(boundary_geometry)].copy()
     inventory = inventory[
         ["park_id", "park_key", "municipality", "park_name", "area_ha_calc", "geometry"]
     ]
+    if inventory["park_key"].duplicated().any():
+        duplicates = inventory.loc[
+            inventory["park_key"].duplicated(keep=False), "park_key"
+        ].tolist()
+        raise ValueError(f"Prepared park keys are not unique: {duplicates[:10]}")
+
+    prepared_exception_keys = set(_park_keys(inventory))
+    missing_exception_keys = set(exceptions["_park_key"]) - prepared_exception_keys
+    if missing_exception_keys:
+        names = exceptions[exceptions["_park_key"].isin(missing_exception_keys)][
+            ["municipality", "park_name"]
+        ].to_dict("records")
+        raise ValueError(f"Small-park exceptions do not match prepared parks: {names}")
 
     eligibility = _apply_eligibility(config, inventory)
     eligible = eligibility[eligibility["park_eligibility"] == "include"].copy()
@@ -323,6 +443,12 @@ def _prepare_park_inventory(
         "raw_park_records": raw_count,
         "records_after_municipality_filter": selected_count,
         "parks_after_dissolve": len(dissolved),
+        "raw_regional_park_records": regional_raw_count,
+        "regional_parks_in_network_context": len(regional),
+        "regional_parks_outside_network_context": len(regional_outside),
+        "raw_vancouver_supplement_records": supplement_raw_count,
+        "vancouver_supplement_parks_in_network_context": len(supplement),
+        "vancouver_supplement_parks_outside_network_context": len(supplement_outside),
         "base_parks_at_or_above_minimum": len(base),
         "small_park_exceptions": len(small),
         "parks_outside_network_boundary": len(outside),

@@ -155,6 +155,8 @@ def _paths(config: dict[str, Any], root: Path | None = None) -> dict[str, Path]:
         "washrooms": _configured_path(config, "official_washrooms_path"),
         "experience": interim / "experience" / slug / f"{slug}_da_experience.csv",
         "da_entities": interim / "experience" / slug / f"{slug}_da_google_entities.csv",
+        "reach_pairs": interim / "reach" / slug / f"{slug}_db_park_reachability.csv",
+        "park_crosswalk": interim / "supply" / slug / f"{slug}_park_entity_crosswalk.csv",
         "equity": interim / "equity" / slug / f"{slug}_da_equity.csv",
         "baseline_model_fit": output_root(config) / "tables" / f"{slug}_09_model_fit_sentiment.csv",
         "validation": tables / f"{slug}_11_sentiment_rating_validation.csv",
@@ -180,7 +182,7 @@ def _paths(config: dict[str, Any], root: Path | None = None) -> dict[str, Path]:
 
 
 def _require_files(paths: dict[str, Path]) -> None:
-    for key in ["ratings", "sentiment", "reviews", "park_metrics", "facilities", "washrooms", "experience", "da_entities", "equity", "baseline_model_fit"]:
+    for key in ["ratings", "sentiment", "reviews", "park_metrics", "facilities", "washrooms", "experience", "da_entities", "reach_pairs", "park_crosswalk", "equity", "baseline_model_fit"]:
         if not paths[key].exists():
             raise FileNotFoundError(f"Required Vancouver extension input is missing: {paths[key]}")
 
@@ -244,19 +246,65 @@ def _sentiment_validation(
     return validation, agreement, joint
 
 
+def _make_slug(value: Any) -> str:
+    text = re.sub(r"[^a-z0-9]+", "_", str(value).strip().lower())
+    return re.sub(r"_+", "_", text).strip("_")
+
+
+def _map_park_metrics(
+    config: dict[str, Any], park_metrics: pd.DataFrame, park_crosswalk: pd.DataFrame
+) -> pd.DataFrame:
+    settings = config["experience"]["sentiment"]
+    legacy_id = settings.get("park_metrics_id_field", "park_id")
+    park_name = settings.get("park_metrics_name_field", "park_name")
+    required = {legacy_id, park_name, "MeanSentiment", "TotalReviews", "has_valid_sentiment"}
+    missing = required - set(park_metrics.columns)
+    if missing:
+        raise ValueError("Park sentiment metrics are missing: " + ", ".join(sorted(missing)))
+
+    mapped = park_metrics.loc[
+        park_metrics["has_valid_sentiment"].astype(str).str.lower().eq("true")
+    ].copy()
+    mapped = mapped.rename(columns={legacy_id: "sentiment_park_id", park_name: "sentiment_park_name"})
+    mapped["legacy_source"] = mapped["sentiment_park_id"].astype(str).str.rsplit("_", n=1).str[0]
+    mapped["municipality"] = mapped["legacy_source"].map(
+        settings.get("legacy_source_municipalities", {})
+    )
+    if mapped["municipality"].isna().any():
+        sources = sorted(mapped.loc[mapped["municipality"].isna(), "legacy_source"].unique())
+        raise ValueError(f"Park-level sentiment contains unmapped legacy sources: {sources}")
+    mapped["park_key"] = (
+        mapped["municipality"].map(_make_slug)
+        + "__"
+        + mapped["sentiment_park_name"].map(_make_slug)
+    )
+    overrides = settings.get("park_key_overrides", {})
+    if overrides:
+        mapped["park_key"] = mapped["sentiment_park_id"].map(overrides).fillna(mapped["park_key"])
+    current = park_crosswalk[["park_id", "park_key"]].drop_duplicates().copy()
+    if current["park_key"].duplicated().any():
+        raise ValueError("Stage 05 park-key crosswalk contains duplicate park keys")
+    mapped = mapped.merge(current, on="park_key", how="left", validate="one_to_one")
+    mapped = mapped.dropna(subset=["park_id"]).copy()
+    if mapped["park_id"].duplicated().any():
+        raise ValueError("Multiple valid sentiment parks map to one current park")
+    return mapped
+
+
 def _weighted_sentiment_sensitivity(
     experience: pd.DataFrame,
-    entities: pd.DataFrame,
-    sentiment: pd.DataFrame,
+    reach_pairs: pd.DataFrame,
+    mapped_park_metrics: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    scored = entities[["DAUID", "PlaceID"]].drop_duplicates().merge(
-        sentiment[["PlaceID", "MeanSentiment", "TotalReviews", "has_valid_sentiment"]],
-        on="PlaceID",
+    scored = reach_pairs.loc[
+        pd.to_numeric(reach_pairs["db_pop"], errors="coerce").gt(0),
+        ["DAUID", "park_id"],
+    ].drop_duplicates().merge(
+        mapped_park_metrics[["park_id", "sentiment_park_id", "MeanSentiment", "TotalReviews"]],
+        on="park_id",
         how="inner",
         validate="many_to_one",
     )
-    valid = scored["has_valid_sentiment"].astype(str).str.lower().eq("true")
-    scored = scored.loc[valid].copy()
     # Match the proposal workflow: damp destination-park dominance with the
     # natural log of total Google reviews rather than raw review counts.
     scored["review_weight"] = np.log1p(pd.to_numeric(scored["TotalReviews"], errors="coerce"))
@@ -264,7 +312,7 @@ def _weighted_sentiment_sensitivity(
     weighted = scored.groupby("DAUID", as_index=False).agg(
         review_weighted_numerator=("weighted_score", "sum"),
         review_weighted_denominator=("review_weight", "sum"),
-        weighted_sentiment_place_count=("PlaceID", "nunique"),
+        weighted_sentiment_place_count=("sentiment_park_id", "nunique"),
     )
     weighted["experience_sentiment_review_weighted"] = (
         weighted["review_weighted_numerator"] / weighted["review_weighted_denominator"]
@@ -575,7 +623,7 @@ def _validation_figure(
             axes[0].vlines(median, rating - 0.18, rating + 0.18, color=palette["line"], linewidth=1.2)
     axes[0].set_title(
         f"A. Review level\nPearson r={review_row['pearson_r']:.3f}; "
-        f"Spearman r={review_row['spearman_rho']:.3f}; n={len(review_pairs):,}",
+        f"Spearman ρ={review_row['spearman_rho']:.3f}; n={len(review_pairs):,}",
         fontsize=9,
     )
     axes[0].set_xlabel("Review sentiment")
@@ -608,7 +656,7 @@ def _validation_figure(
             slope, intercept = np.polyfit(pairs["x"], pairs["y"], 1)
             x_line = np.linspace(pairs["x"].min(), pairs["x"].max(), 100)
             axis.plot(x_line, slope * x_line + intercept, color=palette["line"], linewidth=1.3)
-        axis.set_title(f"{title}\nPearson r={row['pearson_r']:.3f}; Spearman r={row['spearman_rho']:.3f}; n={len(pairs):,}", fontsize=9)
+        axis.set_title(f"{title}\nPearson r={row['pearson_r']:.3f}; Spearman ρ={row['spearman_rho']:.3f}; n={len(pairs):,}", fontsize=9)
         axis.set_xlabel(x_label)
         axis.set_ylabel(y_label)
     for axis in axes:
@@ -645,7 +693,7 @@ def _pairwise_figure(equity: pd.DataFrame, output: Path) -> None:
         axis.axvline(float(pairs[x_field].median()), color="#777777", linestyle="--", linewidth=0.8)
         axis.axhline(float(pairs[y_field].median()), color="#777777", linestyle="--", linewidth=0.8)
         p_text = "p<0.001" if p_value < 0.001 else f"p={p_value:.3f}"
-        axis.set_title(f"r={rho:.3f}, {p_text}, n={len(pairs):,}", fontsize=9)
+        axis.set_title(f"ρ={rho:.3f}, {p_text}, n={len(pairs):,}", fontsize=9)
         axis.set_xlabel(x_label, fontsize=8)
         axis.set_ylabel(y_label, fontsize=8)
         axis.tick_params(labelsize=8)
@@ -762,6 +810,8 @@ def run(config: dict[str, Any], paths: dict[str, Path]) -> dict[str, pd.DataFram
     amenity_reviews = reviews[reviews["PlaceID"].isin(validated_place_ids)].copy()
     experience = pd.read_csv(paths["experience"], dtype={"DAUID": "string"})
     entities = pd.read_csv(paths["da_entities"], dtype={"DAUID": "string", "PlaceID": "string"})
+    reach_pairs = pd.read_csv(paths["reach_pairs"], dtype={"DAUID": "string", "park_id": "string"})
+    park_crosswalk = pd.read_csv(paths["park_crosswalk"], dtype={"park_id": "string"})
     equity = pd.read_csv(paths["equity"], dtype={"DAUID": "string"})
 
     rating_labels = ratings.loc[
@@ -787,7 +837,10 @@ def run(config: dict[str, Any], paths: dict[str, Path]) -> dict[str, pd.DataFram
     )
 
     validation, agreement, _ = _sentiment_validation(reviews, park_metrics, experience)
-    sensitivity, weighted = _weighted_sentiment_sensitivity(experience, entities, sentiment)
+    mapped_park_metrics = _map_park_metrics(config, park_metrics, park_crosswalk)
+    sensitivity, weighted = _weighted_sentiment_sensitivity(
+        experience, reach_pairs, mapped_park_metrics
+    )
     park_amenities = _extract_amenities(amenity_reviews, ratings)
     usability = _da_usability(equity, entities, park_amenities)
     prevalence, amenity_chi, correlations = _amenity_associations(equity, usability, park_amenities, sentiment)
@@ -807,6 +860,8 @@ def run(config: dict[str, Any], paths: dict[str, Path]) -> dict[str, pd.DataFram
         "valid_sentiment_place_ids_in_shared_matches": int((sentiment["PlaceID"].isin(validated_place_ids) & sentiment["has_valid_sentiment"].astype(str).str.lower().eq("true")).sum()),
         "reachable_validated_place_ids_vancouver": int(entities["PlaceID"].nunique()),
         "reachable_valid_sentiment_place_ids_vancouver": int((sentiment["PlaceID"].isin(set(entities["PlaceID"].dropna().astype(str))) & sentiment["has_valid_sentiment"].astype(str).str.lower().eq("true")).sum()),
+        "valid_sentiment_parks_mapped_to_current_inventory": len(mapped_park_metrics),
+        "das_with_primary_park_level_sentiment": int(experience["experience_sentiment_mean"].notna().sum()),
         "das_with_joint_sentiment_and_rating": int(agreement.loc[0, "n"]),
         "sentiment_rating_agreement_percent": float(agreement.loc[0, "agreement_percent"]),
         "sentiment_rating_cohen_kappa": float(agreement.loc[0, "cohen_kappa"]),
@@ -859,7 +914,7 @@ def main(area: str, force: bool = False) -> int:
     if not config.get("experience", {}).get("sentiment", {}).get("enabled", False):
         raise ValueError("Enable Vancouver sentiment before running Stage 11")
     final_paths = _paths(config)
-    output_keys = [key for key in final_paths if key not in {"ratings", "sentiment", "reviews", "park_metrics", "facilities", "washrooms", "experience", "da_entities", "equity", "baseline_model_fit"}]
+    output_keys = [key for key in final_paths if key not in {"ratings", "sentiment", "reviews", "park_metrics", "facilities", "washrooms", "experience", "da_entities", "reach_pairs", "park_crosswalk", "equity", "baseline_model_fit"}]
     if not force and all(final_paths[key].exists() for key in output_keys):
         print("Stage 11 outputs already exist. Use --force to rebuild them.")
         return 0

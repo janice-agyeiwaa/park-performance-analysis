@@ -6,8 +6,9 @@ Surrey, and Vancouver. Results are produced for each municipality and for a
 combined six-city study area. The combined result is labelled `metro` in the
 pipeline but does not represent every municipality in Metro Vancouver.
 
-Google star ratings are the primary measure of park experience. Vancouver park
-sentiment is analysed separately as a sensitivity measure.
+Google star ratings are the shared experience measure for the six-city
+transferability analysis. Park-level sentiment is the primary Vancouver paper
+measure and is also analysed alongside ratings for comparison.
 
 ## Spatial units and study context
 
@@ -20,27 +21,31 @@ The pedestrian network and park inventory extend beyond the six study
 municipalities to reduce boundary effects. A park outside a municipality can
 therefore serve residents near its boundary. Statistical outputs include only
 the DAs belonging to the selected municipality or the combined six-city area.
+Stage 04 reports the number of DBs and DAs reaching parks from outside the
+analysis municipality inventory as a reproducible boundary-effect check.
 
 All distance and area calculations use BC Albers (`EPSG:3005`).
 
 ## Park inventory
 
-The park inventory begins with 2022 municipal park polygons. Invalid
-geometries are repaired, and records with the same municipality and park name
-are dissolved. Parks smaller than 0.1 ha are excluded unless a documented
-exception confirms a public recreational function or a valid Google park
-listing with sufficient reviews.
+The park inventory combines 2022 municipal park polygons with the Metro
+Vancouver Regional Parks boundary layer. Invalid geometries are repaired, and
+records with the same source municipality and park name are dissolved. Parks
+smaller than 0.1 ha are excluded unless a documented exception confirms a
+public recreational function or a valid Google park listing with sufficient
+reviews.
 
 Names and source attributes provide an initial eligibility screen. Ambiguous
 records are reviewed through `config/overrides/park_eligibility.csv`. This
 separates research decisions from generated spatial files.
 
-Some municipal records are separate components of one physical park. Confirmed
-components are assigned a shared `park_entity_id` and their geometries are
-unioned. Grouping requires evidence of a physical or administrative
-relationship; proximity or a shared Google Place ID alone is not sufficient.
-The union prevents overlapping components from contributing area more than
-once and ensures that the park-area cap is applied once per physical park.
+Some municipal and regional records are separate or overlapping representations
+of one physical park. Confirmed components are assigned a shared
+`park_entity_id` and their geometries are unioned. Grouping requires evidence
+of a physical or administrative relationship; proximity or a shared Google
+Place ID alone is not sufficient. The union prevents overlapping components
+from contributing area more than once and ensures that the park-area cap is
+applied once per physical park.
 
 ## Park entrances and pedestrian network
 
@@ -244,8 +249,10 @@ The primary definitions are accompanied by one-at-a-time alternatives:
 Each alternative experience measure uses its own analysis-area median.
 
 The Vancouver sentiment score also generates parallel divergence, equity, and
-statistical results. It is linked by Google Place ID and is never combined with
-the rating score.
+statistical results. The primary score is linked from Keun's park-level metrics
+to the rebuilt park inventory by source and park name; it is never combined
+with the rating score. Google Place IDs remain the linkage for review-level
+validation and perceived-amenity analyses.
 
 ## Figures
 
@@ -279,7 +286,7 @@ For Vancouver, review-level sentiment is compared with star ratings at the
 review, Google Place ID, and DA levels using Pearson and Spearman correlations.
 Median-based high/low experience classifications are compared using percentage
 agreement and Cohen's kappa. A sensitivity analysis weights each reachable
-Google Place ID's sentiment by the natural log of its total Google reviews;
+park's sentiment by the natural log of its total Google reviews;
 the primary measure remains the unweighted mean so that popular destination
 parks do not dominate.
 

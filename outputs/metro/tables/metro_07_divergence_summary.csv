@@ -1,7 +1,0 @@
-analysis_area,status,divergence_class,divergence_label,da_count,da_share,population,population_share,mean_supply_ha_per_1000_cap20,mean_experience_rating
-metro,reused,HH,High supply / high experience,408,0.16025137470542028,301610,0.15732017924308345,26.89651070618811,4.5206445494864615
-metro,reused,HL,High supply / low experience,289,0.11351139041633936,194923,0.10167209740592006,16.95999861138774,4.203340748063931
-metro,reused,LH,Low supply / high experience,469,0.18421052631578946,388082,0.20242409005342762,16.774657569455876,4.497555081734187
-metro,reused,LL,Low supply / low experience,565,0.22191673212882954,444927,0.23207451805340468,6.27389696826513,4.172064896755162
-metro,reused,insufficient_experience,Insufficient experience data,814,0.3197172034564022,587631,0.3065091152441642,5.2683341872575165,
-metro,reused,insufficient_population,Insufficient population,1,0.00039277297721916735,0,0.0,,

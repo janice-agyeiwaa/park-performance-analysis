@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -263,17 +264,37 @@ def _sentiment_path(config: dict[str, Any]) -> Path | None:
     return (Path(config["runtime"]["data_root"]) / path).resolve()
 
 
+def _sentiment_setting_path(config: dict[str, Any], key: str) -> Path:
+    settings = config["experience"]["sentiment"]
+    value = settings.get(key)
+    if not value:
+        raise ValueError(f"Sentiment is enabled but experience.sentiment.{key} is blank")
+    path = Path(value).expanduser()
+    if path.is_absolute():
+        return path.resolve()
+    workspace = workspace_data_root(config) / path
+    if workspace.exists():
+        return workspace.resolve()
+    return (Path(config["runtime"]["data_root"]) / path).resolve()
+
+
+def _make_slug(value: Any) -> str:
+    text = re.sub(r"[^a-z0-9]+", "_", str(value).strip().lower())
+    return re.sub(r"_+", "_", text).strip("_")
+
+
 def _sentiment_summaries(
     config: dict[str, Any],
     pairs: pd.DataFrame,
     populated_db_ids: set[str],
     ratings: pd.DataFrame,
+    park_crosswalk: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame, bool]:
     fields = config["fields"]
     db_id = fields["db_id"]
     da_id = fields["da_id"]
-    path = _sentiment_path(config)
-    if path is None:
+    settings = config.get("experience", {}).get("sentiment", {})
+    if not settings.get("enabled", False):
         return (
             pd.DataFrame(
                 columns=[db_id, "sentiment_reachable_park_count", "experience_sentiment_mean"]
@@ -283,78 +304,155 @@ def _sentiment_summaries(
             ),
             False,
         )
+    linkage = settings.get("primary_linkage", "place_id")
+    path = (
+        _sentiment_setting_path(config, "park_metrics_path")
+        if linkage == "park_metrics"
+        else _sentiment_path(config)
+    )
+    if path is None:
+        raise ValueError("Enabled sentiment configuration did not resolve an input path")
     if not path.exists():
         raise FileNotFoundError(f"Enabled sentiment input does not exist: {path}")
 
-    settings = config["experience"]["sentiment"]
-    entity_field = settings.get("entity_id_field", "PlaceID")
     score_field = settings.get("score_field", "AvgSentiment")
     eligibility_field = settings.get("eligibility_field")
-    required = {entity_field, score_field}
-    if eligibility_field:
-        required.add(eligibility_field)
-    sentiment = _read_csv(path, required, {entity_field: "string"})
-    sentiment = sentiment.rename(
-        columns={entity_field: "PlaceID", score_field: "sentiment_score"}
-    )
-    sentiment["PlaceID"] = sentiment["PlaceID"].str.strip().replace("", pd.NA)
-    sentiment["sentiment_score"] = pd.to_numeric(
-        sentiment["sentiment_score"], errors="coerce"
-    )
-    if eligibility_field:
-        sentiment = sentiment.loc[
-            _bool_series(sentiment[eligibility_field], eligibility_field)
-        ].copy()
-    sentiment = sentiment.dropna(subset=["PlaceID", "sentiment_score"])
-    if sentiment["sentiment_score"].dropna().between(-1, 1).eq(False).any():
+    if linkage == "park_metrics":
+        legacy_id_field = settings.get("park_metrics_id_field", "park_id")
+        park_name_field = settings.get("park_metrics_name_field", "park_name")
+        required = {legacy_id_field, park_name_field, score_field}
+        if eligibility_field:
+            required.add(eligibility_field)
+        sentiment = _read_csv(path, required, {legacy_id_field: "string"})
+        sentiment = sentiment.rename(
+            columns={
+                legacy_id_field: "sentiment_park_id",
+                park_name_field: "sentiment_park_name",
+                score_field: "sentiment_score",
+            }
+        )
+        sentiment["sentiment_park_id"] = (
+            sentiment["sentiment_park_id"].str.strip().replace("", pd.NA)
+        )
+        sentiment["sentiment_score"] = pd.to_numeric(
+            sentiment["sentiment_score"], errors="coerce"
+        )
+        if eligibility_field:
+            sentiment = sentiment.loc[
+                _bool_series(sentiment[eligibility_field], eligibility_field)
+            ].copy()
+        sentiment = sentiment.dropna(subset=["sentiment_park_id", "sentiment_score"])
+        _assert_unique(sentiment, ["sentiment_park_id"], "Park-level sentiment table")
+
+        source_lookup = settings.get("legacy_source_municipalities", {})
+        sentiment["legacy_source"] = sentiment["sentiment_park_id"].str.rsplit(
+            "_", n=1
+        ).str[0]
+        sentiment["municipality"] = sentiment["legacy_source"].map(source_lookup)
+        if sentiment["municipality"].isna().any():
+            missing_sources = sorted(
+                sentiment.loc[sentiment["municipality"].isna(), "legacy_source"].unique()
+            )
+            raise ValueError(
+                "Park-level sentiment contains unmapped legacy sources: "
+                f"{missing_sources}"
+            )
+        sentiment["park_key"] = (
+            sentiment["municipality"].map(_make_slug)
+            + "__"
+            + sentiment["sentiment_park_name"].map(_make_slug)
+        )
+        key_overrides = settings.get("park_key_overrides", {})
+        if key_overrides:
+            sentiment["park_key"] = sentiment["sentiment_park_id"].map(
+                key_overrides
+            ).fillna(sentiment["park_key"])
+
+        current_keys = park_crosswalk[["park_id", "park_key"]].copy()
+        _assert_unique(current_keys, ["park_key"], "Stage 05 park-key crosswalk")
+        sentiment = sentiment.merge(
+            current_keys, on="park_key", how="left", validate="one_to_one"
+        )
+        if sentiment["park_id"].isna().any():
+            missing_parks = sentiment.loc[
+                sentiment["park_id"].isna(),
+                ["sentiment_park_id", "sentiment_park_name", "park_key"],
+            ].to_dict("records")
+            print(
+                "Valid park-level sentiment records outside the final reachable "
+                f"park inventory: {missing_parks[:10]}"
+            )
+            sentiment = sentiment.dropna(subset=["park_id"]).copy()
+        if sentiment.empty:
+            raise ValueError(
+                "No valid park-level sentiment records map to the current park inventory"
+            )
+        _assert_unique(sentiment, ["park_id"], "Mapped park-level sentiment table")
+        scored = pairs[[db_id, da_id, "park_id"]].merge(
+            sentiment[["park_id", "sentiment_park_id", "sentiment_score"]],
+            on="park_id",
+            how="inner",
+            validate="many_to_one",
+        )
+        sentiment_entity = "sentiment_park_id"
+    elif linkage == "place_id":
+        entity_field = settings.get("entity_id_field", "PlaceID")
+        required = {entity_field, score_field}
+        if eligibility_field:
+            required.add(eligibility_field)
+        sentiment = _read_csv(path, required, {entity_field: "string"})
+        sentiment = sentiment.rename(
+            columns={entity_field: "PlaceID", score_field: "sentiment_score"}
+        )
+        sentiment["PlaceID"] = sentiment["PlaceID"].str.strip().replace("", pd.NA)
+        sentiment["sentiment_score"] = pd.to_numeric(
+            sentiment["sentiment_score"], errors="coerce"
+        )
+        if eligibility_field:
+            sentiment = sentiment.loc[
+                _bool_series(sentiment[eligibility_field], eligibility_field)
+            ].copy()
+        sentiment = sentiment.dropna(subset=["PlaceID", "sentiment_score"])
+        conflicts = sentiment.groupby("PlaceID")["sentiment_score"].nunique(dropna=True)
+        if conflicts.gt(1).any():
+            raise ValueError(
+                f"Sentiment rows sharing a PlaceID disagree on {score_field}: "
+                f"{conflicts[conflicts.gt(1)].index.tolist()[:5]}"
+            )
+        sentiment = sentiment.groupby("PlaceID", as_index=False).agg(
+            sentiment_score=("sentiment_score", "first")
+        )
+        validated = ratings.loc[
+            ratings["match_validated"] & ratings["PlaceID"].notna(),
+            ["park_id", "PlaceID"],
+        ]
+        if not (set(sentiment["PlaceID"]) & set(validated["PlaceID"])):
+            raise ValueError(
+                "The enabled sentiment file has no PlaceIDs in the current validated "
+                "Google matching table"
+            )
+        scored = pairs[[db_id, da_id, "park_id"]].merge(
+            validated, on="park_id", how="inner", validate="many_to_one"
+        ).merge(sentiment, on="PlaceID", how="inner", validate="many_to_one")
+        sentiment_entity = "PlaceID"
+    else:
+        raise ValueError(f"Unsupported experience.sentiment.primary_linkage: {linkage}")
+
+    if scored["sentiment_score"].dropna().between(-1, 1).eq(False).any():
         raise ValueError("Sentiment scores must lie between -1 and 1")
-
-    conflicts = sentiment.groupby("PlaceID")["sentiment_score"].nunique(dropna=True)
-    if conflicts.gt(1).any():
-        raise ValueError(
-            f"Sentiment rows sharing a PlaceID disagree on {score_field}: "
-            f"{conflicts[conflicts.gt(1)].index.tolist()[:5]}"
-        )
-    sentiment = (
-        sentiment.groupby("PlaceID", as_index=False)
-        .agg(sentiment_score=("sentiment_score", "first"))
-    )
-
-    validated = ratings.loc[
-        ratings["match_validated"] & ratings["PlaceID"].notna(),
-        ["park_id", "PlaceID"],
-    ]
-    matched_sentiment_ids = set(sentiment["PlaceID"]) & set(validated["PlaceID"])
-    if not matched_sentiment_ids:
-        raise ValueError(
-            "The enabled sentiment file has no PlaceIDs in the current validated "
-            "Google matching table"
-        )
-
-    scored = pairs[[db_id, da_id, "park_id"]].merge(
-        validated,
-        on="park_id",
-        how="inner",
-        validate="many_to_one",
-    ).merge(
-        sentiment,
-        on="PlaceID",
-        how="inner",
-        validate="many_to_one",
-    )
-    db = scored.drop_duplicates([db_id, "PlaceID"]).groupby(db_id, as_index=False).agg(
-        sentiment_reachable_park_count=("PlaceID", "nunique"),
+    db = scored.drop_duplicates([db_id, sentiment_entity]).groupby(db_id, as_index=False).agg(
+        sentiment_reachable_park_count=(sentiment_entity, "nunique"),
         experience_sentiment_mean=("sentiment_score", "mean"),
     )
     da = (
         scored.loc[
             scored[db_id].isin(populated_db_ids),
-            [da_id, "PlaceID", "sentiment_score"],
+            [da_id, sentiment_entity, "sentiment_score"],
         ]
-        .drop_duplicates([da_id, "PlaceID"])
+        .drop_duplicates([da_id, sentiment_entity])
         .groupby(da_id, as_index=False)
         .agg(
-            sentiment_reachable_park_count=("PlaceID", "nunique"),
+            sentiment_reachable_park_count=(sentiment_entity, "nunique"),
             experience_sentiment_mean=("sentiment_score", "mean"),
         )
     )
@@ -372,8 +470,8 @@ def build_experience_frames(
 
     crosswalk = _read_csv(
         supply["crosswalk"],
-        {"park_id", "park_entity_id"},
-        {"park_id": "string", "park_entity_id": "string"},
+        {"park_id", "park_key", "park_entity_id"},
+        {"park_id": "string", "park_key": "string", "park_entity_id": "string"},
     )
     _assert_unique(crosswalk, ["park_id"], "Stage 05 park-entity crosswalk")
     ratings, google_entities = _load_google_ratings(config, set(crosswalk["park_id"]))
@@ -609,7 +707,7 @@ def build_experience_frames(
     ].gt(0)
 
     db_sentiment, da_sentiment, sentiment_enabled = _sentiment_summaries(
-        config, pairs, populated_db_ids, ratings
+        config, pairs, populated_db_ids, ratings, crosswalk
     )
     db_experience = db_experience.merge(
         db_sentiment, on=db_id, how="left", validate="one_to_one"

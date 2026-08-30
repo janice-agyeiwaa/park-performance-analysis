@@ -24,10 +24,10 @@ ChIJ7Rw__kV0hlQRQ_CXlmJWnFU,23,4.5,0.8026,9,False,0.391,,,,False,False,not in cu
 ChIJ7U-FfOp2hlQRNtM0uW9ApMc,71,4.1,0.5158,23,True,0.324,park_01642,Cariboo Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJ7Xx4ht51hlQRhjfWRhTTv8A,3,4.0,0.561,3,False,1.0,,,,False,False,not in current validated match table
 ChIJ7a4QtdhwhlQRJG5RiFTWPe4,197,4.3,0.7237,64,True,0.325,park_01704,Hastings Community Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJ86zkaC9yhlQR4GhBA8iTiy4,19173,4.7,0.7958,7847,True,0.409,,,,False,False,not in current validated match table
+ChIJ86zkaC9yhlQR4GhBA8iTiy4,19173,4.7,0.7958,7847,True,0.409,park_01679,English Bay Beach Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJ8YDE_HZzhlQRHs20Hhi1pyk,23,4.4,0.428,12,True,0.522,park_01779,Ravine Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJ8aj4P550hlQRjTZU5Nstqok,458,4.5,0.7934,211,True,0.461,park_01735,Maple Grove Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJ91Xo0aRxhlQRRaOE88piwQ4,397,4.6,0.7829,235,True,0.592,,,,False,False,not in current validated match table
+ChIJ91Xo0aRxhlQRRaOE88piwQ4,397,4.6,0.7829,235,True,0.592,park_01905,sθәqәlxenәm ts'exwts'áxwi7 (Rainbow),Vancouver,True,True,reachable and sentiment eligible
 ChIJ97K1cFF1hlQRZbJi19XTdwA,4,4.0,0.3977,3,False,0.75,,,,False,False,not in current validated match table
 ChIJAStCZUBxhlQRNnG7eEcbtxw,65,4.3,0.6898,32,True,0.492,park_01751,Mosaic Creek Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJATo6iOV0hlQRFQbsRk6mgH0,87,4.1,0.5829,43,True,0.494,park_01764,Park Site On Shaughnessy Street,Vancouver,True,False,validated but not reachable in Vancouver
@@ -39,7 +39,7 @@ ChIJBdvqe1dyhlQR7Nf9Nd_YHIA,381,4.5,0.8144,171,True,0.449,park_01705,Hastings Mi
 ChIJBzAe6bV2hlQRzPY-vJUxr-s,355,4.4,0.7327,146,True,0.411,park_01631,Beaconsfield Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJC5SWvl90hlQRB89ZpxoUHI4,672,4.3,0.7072,269,True,0.4,park_01833,Winona Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJC7uNpdd1hlQRud9Kp4snUtU,741,4.4,0.7227,369,True,0.498,park_01680,Everett Crowley Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJCSGA_eJwhlQRJo-DM9T0oVw,30,4.5,0.634,19,True,0.633,,,,False,False,not in current validated match table
+ChIJCSGA_eJwhlQRJo-DM9T0oVw,30,4.5,0.634,19,True,0.633,park_01904,Street End - Wall St @ Penticton,Vancouver,True,True,reachable and sentiment eligible
 ChIJD842oIBxhlQRlqBtvXLhgLg,33,4.4,0.3005,18,True,0.545,,,,False,False,not in current validated match table
 ChIJDVxdVcxzhlQR4VVMIenhbVE,3,5.0,0.6123,2,False,0.667,park_01824,Vanier Park (Cultural Harmony Grove),Vancouver,True,True,reachable but below sentiment review threshold
 ChIJDX5iWN1whlQRwiiUycZhmuw,4,4.3,0.3037,4,False,1.0,park_01662,Creekway Park,Vancouver,True,False,validated but not reachable in Vancouver
@@ -47,7 +47,7 @@ ChIJDa_CRR50hlQR6O1HYuG72ys,311,4.2,0.6655,140,True,0.45,park_01716,Jones Park,V
 ChIJDdlYSlV1hlQR1hzKJVB7Ckc,31,4.4,0.5462,20,True,0.645,park_01724,Kinross Corridor - South,Vancouver,True,True,reachable and sentiment eligible
 ChIJDyI5MmRxhlQRgNoRd-LruNU,48,3.8,0.5975,32,True,0.667,park_01816,Thornton Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJEWq_7hhxhlQR_k-jUi4iX1I,643,4.4,0.7362,302,True,0.47,park_01763,Pandora Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJEaF3zSVzhlQRoHELsXvwmDM,1818,4.7,0.8204,849,True,0.467,,,,False,False,not in current validated match table
+ChIJEaF3zSVzhlQRoHELsXvwmDM,1818,4.7,0.8204,849,True,0.467,park_01893,Pacific Spirit Regional Park,Metro Vancouver Regional Parks,True,True,reachable and sentiment eligible
 ChIJF0eHNERzhlQRvbsIL32Zi6I,174,4.2,0.5332,78,True,0.448,park_01753,Musqueam Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJF0sFL3JxhlQRkjUfpiWMnXo,1247,3.3,0.1849,740,True,0.593,park_01761,Oppenheimer Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJF391QrBzhlQRw86A7fL1egg,136,4.5,0.7482,65,True,0.478,park_01623,Arbutus Greenway Park,Vancouver,True,True,reachable and sentiment eligible
@@ -121,7 +121,7 @@ ChIJU85SfvNyhlQROqo2GnhKkPY,246,4.7,0.8114,124,True,0.504,park_01730,Locarno Bea
 ChIJUVM6OsFwhlQRocviQfwQBYo,375,4.6,0.7908,157,True,0.419,park_00020,Burnaby Heights Park,Burnaby,True,False,validated but not reachable in Vancouver
 ChIJU_7O9QdzhlQRT1nFVPrl2yE,279,4.4,0.7354,108,True,0.387,park_01644,Carnarvon Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJV40wYpJ2hlQRcNMAsizCLwY,143,4.3,0.7355,50,True,0.35,park_01616,Aberdeen Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJV6yYZh1xhlQRJb41JgTpR54,46,4.2,0.5918,23,True,0.5,,,,False,False,not in current validated match table
+ChIJV6yYZh1xhlQRJb41JgTpR54,46,4.2,0.5918,23,True,0.5,park_01903,Street End - Wall St @ Nanaimo,Vancouver,True,True,reachable and sentiment eligible
 ChIJVVQ1MipxhlQRJzWpvSkLUvs,307,4.5,0.7271,133,True,0.433,park_01790,Rupert Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJVXd-yJRzhlQRX9v0OrdFejs,2,4.0,0.7349,1,False,0.5,,,,False,False,not in current validated match table
 ChIJXRC8b41yhlQRLSiIqsnw5m0,956,4.7,0.7916,469,True,0.491,park_01800,Spanish Banks Extension,Vancouver,True,False,validated but not reachable in Vancouver
@@ -176,8 +176,8 @@ ChIJjZEhpMRzhlQRXE_k76Ovthk,18,4.1,0.8448,8,False,0.444,park_01728,Laurel Landbr
 ChIJjyFfrRVxhlQRAM9mIepSnEo,445,4.3,0.7005,207,True,0.465,park_01834,Woodland Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJk11occl1hlQRUEwbZnbL6gc,372,4.4,0.7856,157,True,0.422,park_01691,Gladstone-Riverside Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJk1uxP2VzhlQRi5nrQ102bFA,136,4.3,0.7014,60,True,0.441,park_01676,Elm Park,Vancouver,True,True,reachable and sentiment eligible
-ChIJk2TkDgp0hlQRkWrt4bl_2QM,480,4.5,0.7643,182,True,0.379,,,,False,False,not in current validated match table
-ChIJk2ojTWV2hlQRDpU3m6pEVlM,62,4.4,0.869,22,True,0.355,,,,False,False,not in current validated match table
+ChIJk2TkDgp0hlQRkWrt4bl_2QM,480,4.5,0.7643,182,True,0.379,park_01782,Riley Park,Vancouver,True,True,reachable and sentiment eligible
+ChIJk2ojTWV2hlQRDpU3m6pEVlM,62,4.4,0.869,22,True,0.355,park_00128,Suncrest School Park,Burnaby,True,False,validated but not reachable in Vancouver
 ChIJk3MmTC13hlQRpBc5ngzc9rI,601,4.4,0.7299,218,True,0.363,park_00137,Willingdon Heights Park,Burnaby,True,False,validated but not reachable in Vancouver
 ChIJk9VbpjVyhlQRoPnK3Fg0pTg,824,4.6,0.8247,308,True,0.374,park_01702,Hadden Park,Vancouver,True,True,reachable and sentiment eligible
 ChIJkTBzFHF2hlQRLCCYot0Z5Pw,23,4.3,0.7957,12,True,0.522,,,,False,False,not in current validated match table

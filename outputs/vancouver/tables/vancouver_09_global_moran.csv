@@ -1,8 +1,0 @@
-analysis_area,experience_variant,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
-Vancouver,rating,park_access_pop_coverage,Population park-access coverage,1016,6534,0,"Queen contiguity, row standardized",0.370974501043972,-0.0009852216748768472,0.001,999,**
-Vancouver,rating,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",1016,6534,0,"Queen contiguity, row standardized",0.5087276290928926,-0.0009852216748768472,0.001,999,**
-Vancouver,rating,experience_rating_mean,Google star rating,843,4768,0,"Queen contiguity, row standardized",0.7163316720499111,-0.0011876484560570072,0.001,999,**
-Vancouver,rating,divergence_HH,HH divergence membership,843,4768,0,"Queen contiguity, row standardized",0.33827515127487084,-0.0011876484560570072,0.001,999,**
-Vancouver,rating,divergence_LH,LH divergence membership,843,4768,0,"Queen contiguity, row standardized",0.31333412602006333,-0.0011876484560570072,0.001,999,**
-Vancouver,rating,divergence_HL,HL divergence membership,843,4768,0,"Queen contiguity, row standardized",0.3288021135280586,-0.0011876484560570072,0.001,999,**
-Vancouver,rating,divergence_LL,LL divergence membership,843,4768,0,"Queen contiguity, row standardized",0.385719191470923,-0.0011876484560570072,0.001,999,**

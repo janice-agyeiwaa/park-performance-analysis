@@ -1,7 +1,0 @@
-analysis_area,status,divergence_class,divergence_label,da_count,da_share,population,population_share,mean_supply_ha_per_1000_cap20,mean_experience_rating
-vancouver,rebuilt,HH,High supply / high experience,247,0.24311023622047245,156732,0.23666662639977773,19.504589502594396,4.439773954116059
-vancouver,rebuilt,HL,High supply / low experience,87,0.08562992125984252,50565,0.07635357147171452,12.380633555625941,4.134948002189381
-vancouver,rebuilt,LH,Low supply / high experience,326,0.32086614173228345,230114,0.3474740580568005,7.957300239219602,4.395618609406952
-vancouver,rebuilt,LL,Low supply / low experience,183,0.18011811023622049,124021,0.18727274374554548,4.509221785251466,4.111020036429872
-vancouver,rebuilt,insufficient_experience,Insufficient experience data,173,0.1702755905511811,100816,0.1522330003261618,0.7218292912122279,
-vancouver,rebuilt,insufficient_population,Insufficient population,0,0.0,0,0.0,,
