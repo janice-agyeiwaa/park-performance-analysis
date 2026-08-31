@@ -1,0 +1,6 @@
+analysis_area,experience_variant,x_variable,x_label,y_variable,y_label,n,spearman_rho,p_value,significance
+Coquitlam,rating,park_access_pop_coverage,Park coverage,experience_rating_mean,Google star rating,127,-0.04757934726597738,0.5952861039660735,ns
+Coquitlam,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",experience_rating_mean,Google star rating,127,0.26759895852518223,0.002353709814995301,**
+Coquitlam,rating,park_access_pop_coverage,Park coverage,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",193,0.36438096282459204,1.8937564569343241e-07,***
+Coquitlam,rating,supply_ha_per_1000_cap20,"Accessible park area (ha/1,000)",digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",193,0.5430271400984966,3.3885781016766346e-16,***
+Coquitlam,rating,experience_rating_mean,Google star rating,digital_salience_reviews_per_1000,"Digital salience (reviews/1,000)",127,0.1148808345896628,0.1984070372869999,ns

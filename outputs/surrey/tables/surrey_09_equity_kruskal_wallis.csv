@@ -1,0 +1,8 @@
+analysis_area,experience_variant,variable,variable_label,test,n,group_count,h_statistic,degrees_of_freedom,p_value,p_value_method,eta_squared,significance
+Surrey,rating,pct_bachelor_plus,Education (bachelor's+),Kruskal-Wallis comparison across divergence quadrants,383,4,7.206564363589162,3,0.06559732042425487,scipy_asymptotic,0.011099114415802537,ns
+Surrey,rating,ALE_index,Active living environment,Kruskal-Wallis comparison across divergence quadrants,383,4,0.5801702940125324,3,0.9009565438168,scipy_asymptotic,0.0,ns
+Surrey,rating,pct_age_0_14,Children aged 0-14,Kruskal-Wallis comparison across divergence quadrants,383,4,0.2966819813799526,3,0.9606512974840733,scipy_asymptotic,0.0,ns
+Surrey,rating,pct_age_65plus,Age 65+,Kruskal-Wallis comparison across divergence quadrants,383,4,1.9317547829579003,3,0.5866913618560108,scipy_asymptotic,0.0,ns
+Surrey,rating,pct_LIM_AT,Low income (LIM-AT),Kruskal-Wallis comparison across divergence quadrants,380,4,2.26152352432157,3,0.5199320249329682,scipy_asymptotic,0.0,ns
+Surrey,rating,pct_immigrant,Immigrant share,Kruskal-Wallis comparison across divergence quadrants,383,4,17.64284089386641,3,0.0005211104439592699,scipy_asymptotic,0.03863546409991137,***
+Surrey,rating,pct_visible_minority,Visible minority,Kruskal-Wallis comparison across divergence quadrants,383,4,18.061642357367077,3,0.00042715943091596435,scipy_asymptotic,0.03974048115400284,***

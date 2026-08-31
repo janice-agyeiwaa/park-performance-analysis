@@ -1,0 +1,8 @@
+analysis_area,experience_variant,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+Surrey,rating,park_access_pop_coverage,Population park-access coverage,665,4240,0,"Queen contiguity, row standardized",0.17530189020019085,-0.0015060240963855422,0.001,999,**
+Surrey,rating,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",665,4240,0,"Queen contiguity, row standardized",0.20673256316868122,-0.0015060240963855422,0.001,999,**
+Surrey,rating,experience_rating_mean,Google star rating,383,1614,1,"Queen contiguity, row standardized",0.44454524883005997,-0.002617801047120419,0.001,999,**
+Surrey,rating,divergence_HH,HH divergence membership,383,1614,1,"Queen contiguity, row standardized",0.25390987483677285,-0.002617801047120419,0.001,999,**
+Surrey,rating,divergence_LH,LH divergence membership,383,1614,1,"Queen contiguity, row standardized",0.21827002102029275,-0.002617801047120419,0.001,999,**
+Surrey,rating,divergence_HL,HL divergence membership,383,1614,1,"Queen contiguity, row standardized",0.24602253830914692,-0.002617801047120419,0.001,999,**
+Surrey,rating,divergence_LL,LL divergence membership,383,1614,1,"Queen contiguity, row standardized",0.27643311181084157,-0.002617801047120419,0.001,999,**

@@ -1,0 +1,2 @@
+analysis_area,experience_variant,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status,log_likelihood,null_log_likelihood,likelihood_ratio_p_value,mcfadden_r2,cox_snell_r2,nagelkerke_r2
+Surrey,rating,Multinomial logit; reference = LL,380,105,105,76,94,100,20,True,fitted,-508.6226870537013,-523.7279591385384,0.03544914723504195,0.02884182870374763,0.07642330261768382,0.0816066320146128

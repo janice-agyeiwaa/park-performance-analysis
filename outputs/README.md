@@ -1,12 +1,15 @@
-# Selected outputs
+# Analysis outputs
 
-This folder retains only outputs used directly in the manuscript or needed to
-verify its reported results.
+This folder retains the generated maps, figures, and final tables needed to
+review the analysis without rerunning the full pipeline.
 
-- `vancouver/` contains the primary sentiment-analysis figures, map, and final
-  supporting tables for Sections 4.1-4.3 and the appendix.
+- `vancouver/`, `burnaby/`, `richmond/`, `surrey/`, `new_westminster/`, and
+  `coquitlam/` contain city-specific Stage 08-10 outputs.
+- `vancouver/` additionally contains the primary sentiment and amenity
+  extension outputs.
 - `metro/maps/six_city_divergence_comparison.png` is Figure 8.
 - `metro/tables/six_city_transferability_summary.csv` is Table 3.
 
-Other city-level and diagnostic outputs are generated locally by the pipeline
-and are intentionally excluded from version control.
+Row-level generated data, duplicate unformatted model tables, and intermediate
+pipeline artifacts remain local and are intentionally excluded from version
+control.

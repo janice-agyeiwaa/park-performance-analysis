@@ -1,0 +1,13 @@
+analysis_area,experience_variant,variable,variable_label,unit,eligible_da_count,n,missing_n,mean,standard_deviation,minimum,p25,median,p75,maximum
+New Westminster,rating,park_access_pop_coverage,Population with park access,%,91,91,0,71.53731263028457,34.45520293573149,0.0,47.79295158177089,87.70491803278688,100.0,100.0
+New Westminster,rating,supply_ha_per_1000_cap20,Accessible park area,"ha per 1,000",91,91,0,10.340127379450772,14.128909399572127,0.0,2.224784918530095,5.554351821539417,11.07462809038621,71.20608941883259
+New Westminster,rating,experience_rating_mean,Google star rating,stars,91,74,17,4.408738738738738,0.19086038687039655,3.9,4.3,4.45,4.5,4.7
+New Westminster,rating,digital_salience_reviews_per_1000,Digital salience,"reviews per 1,000",91,91,0,1224.8853513794963,1917.3797143326472,0.0,45.26950639120366,411.7647058823529,1677.136873336533,10700.53475935829
+New Westminster,rating,medhhinc,Median household income,2020 dollars,91,90,1,91298.88888888889,28960.366153422932,31800.0,66375.0,85000.0,116000.0,160000.0
+New Westminster,rating,pct_bachelor_plus,Education (bachelor's+),%,91,91,0,33.10769230769231,8.647507422106361,15.4,27.4,31.6,38.3,57.3
+New Westminster,rating,ALE_index,Active living environment,index,91,91,0,3.098010859857143,2.1261645805160256,-0.554973521,1.5534658614999999,3.031456135,4.9280097640000005,7.248263654
+New Westminster,rating,pct_age_0_14,Children aged 0-14,%,91,91,0,12.969230769230773,3.812310244682272,1.7,10.3,13.1,16.05,21.4
+New Westminster,rating,pct_age_65plus,Age 65+,%,91,91,0,15.762637362637363,7.891143394853756,6.6,11.149999999999999,13.6,18.35,50.0
+New Westminster,rating,pct_LIM_AT,Low income (LIM-AT),%,91,90,1,10.084444444444443,5.967230948564678,2.6,5.325,8.4,12.85,33.4
+New Westminster,rating,pct_immigrant,Immigrant share,%,91,91,0,35.49120879120879,8.867188560475803,15.1,30.049999999999997,35.6,41.599999999999994,56.0
+New Westminster,rating,pct_visible_minority,Visible minority,%,91,91,0,44.76263736263736,15.765008005436513,17.8,33.3,41.3,53.650000000000006,89.7

@@ -1,0 +1,2 @@
+analysis_area,experience_variant,model,n,HH_count,LH_count,HL_count,LL_count,minimum_model_n,minimum_class_n,model_eligible,status
+New Westminster,rating,Multinomial logit; reference = LL,74,18,22,9,25,100,20,False,not_run_insufficient_sample_or_class_count

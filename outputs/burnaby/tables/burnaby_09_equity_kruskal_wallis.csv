@@ -1,0 +1,8 @@
+analysis_area,experience_variant,variable,variable_label,test,n,group_count,h_statistic,degrees_of_freedom,p_value,p_value_method,eta_squared,significance
+Burnaby,rating,pct_bachelor_plus,Education (bachelor's+),Kruskal-Wallis comparison across divergence quadrants,233,4,6.370503804804861,3,0.09491182468320854,scipy_asymptotic,0.014718357226222101,ns
+Burnaby,rating,ALE_index,Active living environment,Kruskal-Wallis comparison across divergence quadrants,233,4,7.546145591462846,3,0.05638455409958119,scipy_asymptotic,0.01985216415485959,ns
+Burnaby,rating,pct_age_0_14,Children aged 0-14,Kruskal-Wallis comparison across divergence quadrants,233,4,2.472117141202654,3,0.4803512218252952,scipy_asymptotic,0.0,ns
+Burnaby,rating,pct_age_65plus,Age 65+,Kruskal-Wallis comparison across divergence quadrants,233,4,2.6327479664720665,3,0.45177730805887073,scipy_asymptotic,0.0,ns
+Burnaby,rating,pct_LIM_AT,Low income (LIM-AT),Kruskal-Wallis comparison across divergence quadrants,230,4,8.494869547837956,3,0.036818329502366014,scipy_asymptotic,0.02431358207007945,*
+Burnaby,rating,pct_immigrant,Immigrant share,Kruskal-Wallis comparison across divergence quadrants,233,4,5.572921152493183,3,0.1343415997314013,scipy_asymptotic,0.011235463548005168,ns
+Burnaby,rating,pct_visible_minority,Visible minority,Kruskal-Wallis comparison across divergence quadrants,233,4,3.2679782508432527,3,0.3521244004143785,scipy_asymptotic,0.0011702107023722824,ns

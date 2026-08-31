@@ -1,0 +1,8 @@
+analysis_area,experience_variant,variable,variable_label,n,queen_directed_edge_count,island_da_count,weights,moran_i,expected_i_randomization,permutation_p_value_two_sided,permutations,significance
+Burnaby,rating,park_access_pop_coverage,Population park-access coverage,322,1928,0,"Queen contiguity, row standardized",0.24400720338111298,-0.003115264797507788,0.001,999,**
+Burnaby,rating,supply_ha_per_1000_cap20,"Accessible park area (ha per 1,000)",322,1928,0,"Queen contiguity, row standardized",0.2760427821902831,-0.003115264797507788,0.001,999,**
+Burnaby,rating,experience_rating_mean,Google star rating,233,1098,0,"Queen contiguity, row standardized",0.5240463020505979,-0.004310344827586207,0.001,999,**
+Burnaby,rating,divergence_HH,HH divergence membership,233,1098,0,"Queen contiguity, row standardized",0.3124217155760447,-0.004310344827586207,0.001,999,**
+Burnaby,rating,divergence_LH,LH divergence membership,233,1098,0,"Queen contiguity, row standardized",0.325120396002623,-0.004310344827586207,0.001,999,**
+Burnaby,rating,divergence_HL,HL divergence membership,233,1098,0,"Queen contiguity, row standardized",0.17028403785756738,-0.004310344827586207,0.003,999,**
+Burnaby,rating,divergence_LL,LL divergence membership,233,1098,0,"Queen contiguity, row standardized",0.31405475558859736,-0.004310344827586207,0.001,999,**
